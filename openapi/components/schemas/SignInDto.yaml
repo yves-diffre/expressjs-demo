@@ -1,0 +1,11 @@
+additionalProperties: false
+properties:
+  email:
+    $ref: ./User.yaml#/properties/email
+  password:
+    minLength: 1
+    type: string
+required:
+  - email
+  - password
+type: object

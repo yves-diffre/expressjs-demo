@@ -1,0 +1,5 @@
+name: userArticleSlug
+in: path
+required: true
+schema:
+  $ref: ../schemas/UserArticle.yaml#/properties/slug

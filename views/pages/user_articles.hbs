@@ -1,0 +1,81 @@
+{{#>features/userArticles/PageLayout
+  meta=(t "paths:user_articles.get.meta" returnObjects=true)
+  title=(t "paths:user_articles.get.title" count=userArticles.totalItems)
+}}
+  {{#>components/Grid
+    items=userArticles.items
+  }}
+    {{#>components/Card
+      description=item.description
+      image=(resolve item.image)
+      title=item.name
+    }}
+      {{#*inline "header"}}
+        {{#>features/userArticles/UserArticleHeader
+          userArticle=item
+        }}{{/features/userArticles/UserArticleHeader}}
+      {{/inline}}
+      {{#*inline "nav"}}
+        <nav>
+          <ul
+            aria-label="{{t 'paths:user_articles_{userArticleSlug}--{userArticleId}.get.menu' userArticle=item}}"
+          >
+            {{#if (equal item.status "Published")}}
+              <li>
+                {{#>components/A
+                  aria-label=(t "paths:articles_{articleSlug}--{articleId}.get.label" context="user" userArticle=item)
+                  href=(t "paths:articles_{articleSlug}--{articleId}.url" articleId=item.id articleSlug=item.slug)
+                }}{{t "paths:articles_{articleSlug}--{articleId}.get.name" context="user"}}{{/components/A}}
+              </li>
+            {{/if}}
+            <li>
+              {{#>components/A
+                aria-label=(t "paths:user_articles_{userArticleSlug}--{userArticleId}.get.label" userArticle=item)
+                href=(t "paths:user_articles_{userArticleSlug}--{userArticleId}.url" userArticleId=item.id userArticleSlug=item.slug)
+              }}{{t "paths:user_articles_{userArticleSlug}--{userArticleId}.get.name"}}{{/components/A}}
+            </li>
+            <li>
+              {{#>features/userArticles/DeleteUserArticleForm
+                userArticle=item
+              }}{{/features/userArticles/DeleteUserArticleForm}}
+            </li>
+          </ul>
+        </nav>
+      {{/inline}}
+    {{/components/Card}}
+  {{/components/Grid}}
+  {{#>components/Pagination
+    page=userArticles.page
+    pageSize=(ternary (equal userArticles.pageSize 10) 0 userArticles.pageSize)
+    totalPages=userArticles.totalPages
+  }}{{/components/Pagination}}
+  {{#*inline "schema"}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SearchResultsPage",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {{#each userArticles.items as |item|}}
+              {
+                "@type": "ListItem",
+                "item": {
+                  "@type": "ItemPage",
+                  "description": "{{t 'paths:user_articles_{userArticleSlug}--{userArticleId}.get.meta.description' userArticle=item}}",
+                  "name": "{{t 'paths:user_articles_{userArticleSlug}--{userArticleId}.get.meta.title' userArticle=item}}",
+                  "url": "{{t 'paths:user_articles_{userArticleSlug}--{userArticleId}.url' userArticleId=item.id userArticleSlug=item.slug}}"
+                }
+              }{{#unless @last}},{{/unless}}
+            {{/each}}
+          ],
+          "numberOfItems": {{userArticles.totalItems}}
+        },
+        "name": "{{meta.title}}",
+        "url": "{{baseURL}}{{url}}"
+      }
+    </script>
+  {{/inline}}
+{{/features/userArticles/PageLayout}}

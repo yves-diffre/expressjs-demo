@@ -1,0 +1,21 @@
+post:
+  operationId: api.contact.sendContact
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/SendContactDto.yaml
+    required: true
+  responses:
+    204:
+      $ref: ../components/responses/204.yaml
+    400:
+      $ref: ../components/responses/400.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Send the contact.
+  tags:
+    - API

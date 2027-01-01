@@ -1,0 +1,5 @@
+name: articleSlug
+in: path
+required: true
+schema:
+  $ref: ../schemas/Article.yaml#/properties/slug

@@ -1,0 +1,8 @@
+.Logo {
+  display: inline-block;
+  font-weight: bold;
+
+  &:not(:hover) {
+    text-decoration: none;
+  }
+}

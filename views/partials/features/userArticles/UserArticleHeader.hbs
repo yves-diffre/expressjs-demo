@@ -1,0 +1,18 @@
+<ul>
+  <li>
+    <mark>{{t "schemas:UserArticle.status.text" context=userArticle.status}}</mark>
+  </li>
+  <li>{{{t "schemas:UserArticle.dateCreated.text" userArticle=userArticle}}}</li>
+  {{#if userArticle.datePublished}}
+    <li>{{{t "schemas:UserArticle.datePublished.text" userArticle=userArticle}}}</li>
+    {{#if userArticle.dateModified}}
+      {{#unless (equal (getTime userArticle.dateModified) (getTime userArticle.datePublished))}}
+        <li>{{{t "schemas:UserArticle.dateModified.text" userArticle=userArticle}}}</li>
+      {{/unless}}
+    {{/if}}
+  {{else}}
+    {{#if userArticle.dateModified}}
+      <li>{{{t "schemas:UserArticle.dateModified.text" userArticle=userArticle}}}</li>
+    {{/if}}
+  {{/if}}
+</ul>

@@ -1,0 +1,10 @@
+{
+  "RootLayout": {
+    "footer": {
+      "menu": "Secondary actions"
+    },
+    "header": {
+      "menu": "Primary actions"
+    }
+  }
+}

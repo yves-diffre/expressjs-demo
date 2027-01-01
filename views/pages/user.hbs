@@ -1,0 +1,18 @@
+{{#>features/user/PageLayout
+  description=(t "paths:user.get.description")
+  meta=(t "paths:user.get.meta" user=user returnObjects=true)
+  title=(t "paths:user.get.title" user=user)
+}}
+  {{#*inline "schema"}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "name": "{{meta.title}}",
+        "url": "{{baseURL}}{{url}}"
+      }
+    </script>
+  {{/inline}}
+{{/features/user/PageLayout}}

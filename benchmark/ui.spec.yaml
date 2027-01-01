@@ -1,0 +1,10 @@
+config:
+  engines:
+    playwright:
+      defaultNavigationTimeout: 30
+      defaultTimeout: 30
+  processor: ./benchmark/ui.spec.mjs
+scenarios:
+  - name: UI
+    engine: playwright
+    flowFunction: ui

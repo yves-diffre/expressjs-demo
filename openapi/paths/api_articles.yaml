@@ -1,0 +1,31 @@
+get:
+  operationId: api.articles.getArticles
+  parameters:
+    - $ref: ../components/parameters/Page.yaml
+    - $ref: ../components/parameters/PageSize.yaml
+    - $ref: ../components/parameters/Search.yaml
+  responses:
+    200:
+      description: OK
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: ../components/schemas/Pagination.yaml
+              - additionalProperties: false
+                properties:
+                  items:
+                    items:
+                      $ref: ../components/schemas/Article.yaml
+                    type: array
+                required:
+                  - items
+                type: object
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Get the articles.
+  tags:
+    - API

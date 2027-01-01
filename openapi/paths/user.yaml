@@ -1,0 +1,18 @@
+get:
+  operationId: ui.user.renderUserHomePage
+  responses:
+    200:
+      description: OK
+      content:
+        text/html:
+          schema:
+            type: string
+    302:
+      $ref: ../components/responses/302.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - accessToken: []
+  summary: Render the “your home” page.
+  tags:
+    - UI

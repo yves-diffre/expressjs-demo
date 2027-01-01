@@ -1,0 +1,69 @@
+{{#>components/Form
+  caption=true
+}}
+  {{#*inline "actions"}}
+    {{#>components/Button
+      formaction=(t "paths:auth_sign-up.url")
+      formmethod="post"
+      type="submit"
+    }}{{t "paths:auth_sign-up.post.name"}}{{/components/Button}}
+  {{/inline}}
+  <fieldset>
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:User.email.errorMessage")
+      invalid=bodyErrors.email
+      label=(t "schemas:User.email.label")
+      name="email"
+      required=true
+    }}
+      {{#>components/FormControl
+        autocomplete="username"
+        autofocus=true
+        schema=schema.properties.email
+        type="email"
+        value=body.email
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:User.name.errorMessage")
+      invalid=bodyErrors.name
+      label=(t "schemas:User.name.label")
+      name="name"
+      required=true
+    }}
+      {{#>components/FormControl
+        schema=schema.properties.name
+        type="text"
+        value=body.name
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:User.password.errorMessage")
+      invalid=bodyErrors.password
+      label=(t "schemas:User.password.label")
+      name="password"
+      required=true
+    }}
+      {{#>components/FormControl
+        autocomplete="new-password"
+        schema=schema.properties.password
+        type="password"
+        value=""
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:User.passwordConfirmation.errorMessage")
+      invalid=bodyErrors.passwordConfirmation
+      label=(t "schemas:User.passwordConfirmation.label")
+      name="passwordConfirmation"
+      required=true
+    }}
+      {{#>components/FormControl
+        autocomplete="new-password"
+        schema=schema.properties.passwordConfirmation
+        type="password"
+        value=""
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+  </fieldset>
+{{/components/Form}}

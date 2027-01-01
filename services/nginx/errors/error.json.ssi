@@ -1,0 +1,50 @@
+<!--# if expr="$status = 403" -->
+  <!--#set var="code" value="403-01" -->
+  <!--#set var="detail" value="The resource could not be returned as the requestor is not authorized." -->
+  <!--#set var="title" value="Forbidden" -->
+  <!--#set var="type" value="https://problems-registry.smartbear.com/forbidden" -->
+<!--# elif expr="$status = 404" -->
+  <!--#set var="code" value="404-01" -->
+  <!--#set var="detail" value="The requested resource was not found." -->
+  <!--#set var="title" value="Not Found" -->
+  <!--#set var="type" value="https://problems-registry.smartbear.com/not-found" -->
+<!--# elif expr="$status = 413" -->
+  <!--#set var="code" value="413-01" -->
+  <!--#set var="detail" value="The request content exceeds the maximum size allowed by the server." -->
+  <!--#set var="title" value="Content Too Large" -->
+  <!--#set var="type" value="about:blank" -->
+<!--# elif expr="$status = 429" -->
+  <!--#set var="code" value="429-01" -->
+  <!--#set var="detail" value="Too many requests have been received. Please try again later." -->
+  <!--#set var="title" value="Too Many Requests" -->
+  <!--#set var="type" value="about:blank" -->
+<!--# elif expr="$status = 502" -->
+  <!--#set var="code" value="502-01" -->
+  <!--#set var="detail" value="The server encountered an unexpected error while communicating with an upstream server." -->
+  <!--#set var="title" value="Bad Gateway" -->
+  <!--#set var="type" value="about:blank" -->
+<!--# elif expr="$status = 503" -->
+  <!--#set var="code" value="503-01" -->
+  <!--#set var="detail" value="The service is currently unavailable." -->
+  <!--#set var="title" value="Service Unavailable" -->
+  <!--#set var="type" value="https://problems-registry.smartbear.com/service-unavailable" -->
+<!--# elif expr="$status = 504" -->
+  <!--#set var="code" value="504-01" -->
+  <!--#set var="detail" value="The server timed out while communicating with an upstream server." -->
+  <!--#set var="title" value="Gateway Timeout" -->
+  <!--#set var="type" value="about:blank" -->
+<!--# else -->
+  <!--#set var="code" value="500-01" -->
+  <!--#set var="detail" value="The server encountered an unexpected error." -->
+  <!--#set var="title" value="Server Error" -->
+  <!--#set var="type" value="https://problems-registry.smartbear.com/server-error" -->
+<!--# endif -->
+
+{
+  "code": "<!--# echo var='code' -->",
+  "detail": "<!--# echo var='detail' -->",
+  "instance": "<!--# echo var='request_uri' -->",
+  "status": <!--# echo var='status' -->,
+  "title": "<!--# echo var='title' -->",
+  "type": "<!--# echo var='type' -->"
+}

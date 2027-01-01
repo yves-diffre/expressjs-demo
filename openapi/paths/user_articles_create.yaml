@@ -1,0 +1,44 @@
+get:
+  operationId: ui.userArticles.renderCreateUserArticlePage
+  responses:
+    200:
+      description: OK
+      content:
+        text/html:
+          schema:
+            type: string
+    302:
+      $ref: ../components/responses/302.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - session: []
+  summary: Render the “create an article” page.
+  tags:
+    - UI
+post:
+  operationId: ui.userArticles.createUserArticle
+  requestBody:
+    content:
+      multipart/form-data:
+        schema:
+          allOf:
+            - $ref: ../components/schemas/CreateUserArticleDto.yaml
+            - $ref: ../components/securitySchemes/csrfRequestBody.yaml
+    required: true
+  responses:
+    302:
+      $ref: ../components/responses/302.yaml
+    303:
+      $ref: ../components/responses/303.yaml
+    413:
+      $ref: ../components/responses/413.yaml
+    415:
+      $ref: ../components/responses/415.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - session: []
+  summary: Create an article of the user.
+  tags:
+    - UI

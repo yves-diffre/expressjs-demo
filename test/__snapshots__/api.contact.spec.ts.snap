@@ -1,0 +1,157 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`POST /api/contact should not send the contact when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/contact",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`POST /api/contact should not send the contact when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/contact should not send the contact when an unexpected error occurred 3`] = `
+[
+  [
+    {
+      "from": "Contact <no-reply@expressjs-demo.localhost>",
+      "replyTo": "Test <test@example.com>",
+      "subject": "Lorem ipsum dolor.",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+      "to": "no-reply@expressjs-demo.localhost",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/contact should not send the contact when the body is empty 1`] = `
+{
+  "code": "400-01",
+  "detail": "The request is invalid or malformed.",
+  "instance": "/api/contact",
+  "status": 400,
+  "title": "Bad Request",
+  "type": "https://problems-registry.smartbear.com/bad-request",
+}
+`;
+
+exports[`POST /api/contact should not send the contact when the body is empty 2`] = `
+[
+  [
+    {
+      "body": "Bad Request",
+      "exception": {
+        "code": "400-01",
+        "status": 400,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/contact should not send the contact when the body is empty 3`] = `[]`;
+
+exports[`POST /api/contact should not send the contact when the body is invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must match format "email"",
+      "pointer": "#/senderEmail",
+    },
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/senderName",
+    },
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/subject",
+    },
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/text",
+    },
+  ],
+  "instance": "/api/contact",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`POST /api/contact should not send the contact when the body is invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must match format "email"",
+            "pointer": "#/senderEmail",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/senderName",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/subject",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/text",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/contact should not send the contact when the body is invalid 3`] = `[]`;
+
+exports[`POST /api/contact should send the contact 1`] = `{}`;
+
+exports[`POST /api/contact should send the contact 2`] = `[]`;
+
+exports[`POST /api/contact should send the contact 3`] = `
+[
+  [
+    {
+      "from": "Contact <no-reply@expressjs-demo.localhost>",
+      "replyTo": "Test <test@example.com>",
+      "subject": "Lorem ipsum dolor.",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+      "to": "no-reply@expressjs-demo.localhost",
+    },
+  ],
+]
+`;

@@ -1,0 +1,10 @@
+{{#>layouts/PageLayout}}
+  {{#*inline "header"}}
+    {{#if article}}
+      {{#>features/articles/ArticleHeader
+        article=article
+      }}{{/features/articles/ArticleHeader}}
+    {{/if}}
+  {{/inline}}
+  {{>@partial-block}}
+{{/layouts/PageLayout}}

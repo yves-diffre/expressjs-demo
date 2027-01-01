@@ -1,0 +1,28 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`GET /api/health should get the health 1`] = `
+{
+  "status": "ok",
+}
+`;
+
+exports[`GET /api/health should get the health 2`] = `[]`;
+
+exports[`GET /api/health should not get the health when an unexpected error occurred 1`] = `
+{
+  "status": "error",
+}
+`;
+
+exports[`GET /api/health should not get the health when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "healthcheck failed",
+      "exception": {},
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd"
+>
+  <changeSet id="1" author="">
+    <sqlFile path="./changes/001-create-slugify-function.sql" splitStatements="false" />
+  </changeSet>
+  <changeSet id="2" author="">
+    <sqlFile path="./changes/002-create-users-table.sql" splitStatements="false" />
+  </changeSet>
+  <changeSet id="3" author="">
+    <sqlFile path="./changes/003-create-articles-table.sql" splitStatements="false" />
+  </changeSet>
+</databaseChangeLog>

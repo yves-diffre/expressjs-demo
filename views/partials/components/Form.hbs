@@ -1,0 +1,16 @@
+<form
+  class="Form"
+>
+  {{#if caption}}
+    <p>{{{t "components:Form.caption"}}}</p>
+  {{/if}}
+  <input
+    name="X-CSRF-Token"
+    type="hidden"
+    value="{{@root.csrfToken}}"
+  />
+  {{>@partial-block}}
+  <footer>
+    {{>actions}}
+  </footer>
+</form>

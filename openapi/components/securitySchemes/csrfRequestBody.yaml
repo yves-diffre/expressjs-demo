@@ -1,0 +1,7 @@
+additionalProperties: false
+properties:
+  X-CSRF-Token:
+    $ref: ../schemas/CsrfToken.yaml#/properties/csrfToken
+required:
+  - X-CSRF-Token
+type: object

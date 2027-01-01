@@ -1,0 +1,83 @@
+{
+  "Article": {
+    "author": {
+      "text": "By {{article.author.name}}"
+    },
+    "dateModified": {
+      "text": "Modified on {{article.dateModified, time}}"
+    },
+    "datePublished": {
+      "text": "Published on {{article.datePublished, time}}"
+    }
+  },
+  "Contact": {
+    "senderEmail": {
+      "errorMessage": "Email must be a valid email address.",
+      "label": "Email"
+    },
+    "senderName": {
+      "errorMessage": "Name must be 100 characters or fewer.",
+      "label": "Name"
+    },
+    "subject": {
+      "errorMessage": "Subject must be 100 characters or fewer.",
+      "label": "Subject"
+    },
+    "text": {
+      "errorMessage": "Text must be 5,000 characters or fewer.",
+      "label": "Text"
+    }
+  },
+  "User": {
+    "email": {
+      "errorMessage": "Email must be a valid email address.",
+      "label": "Email"
+    },
+    "name": {
+      "errorMessage": "Name must be 100 characters or fewer.",
+      "label": "Name"
+    },
+    "password": {
+      "errorMessage": "Password must be 8 to 64 characters long and include an uppercase letter, a lowercase letter, a number, and a symbol.",
+      "label": "Password"
+    },
+    "passwordConfirmation": {
+      "errorMessage": "Password confirmation must match the password.",
+      "label": "Password confirmation"
+    }
+  },
+  "UserArticle": {
+    "dateCreated": {
+      "text": "Created on {{userArticle.dateCreated, time}}"
+    },
+    "dateModified": {
+      "text": "Modified on {{userArticle.dateModified, time}}"
+    },
+    "datePublished": {
+      "text": "Published on {{userArticle.datePublished, time}}"
+    },
+    "description": {
+      "errorMessage": "Description must be 250 characters or fewer.",
+      "label": "Description"
+    },
+    "image": {
+      "errorMessage": "Image must be in AVIF, GIF, JPEG, PNG or WEBP format.",
+      "label": "Image"
+    },
+    "name": {
+      "errorMessage": "Name must be 100 characters or fewer.",
+      "label": "Name"
+    },
+    "status": {
+      "errorMessage": "Status must be either Draft or Published.",
+      "label": "Status",
+      "text": "",
+      "text_Draft": "Draft",
+      "text_Published": "Published"
+    },
+    "text": {
+      "errorMessage": "Text must be 5,000 characters or fewer.",
+      "label": "Text"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<a
+  {{#if exact}}
+    {{#if (equal (coalesce @root.url "/") href)}}aria-current="page"{{/if}}
+  {{else}}
+    {{#if (startsWith (coalesce @root.url "/") href)}}aria-current="page"{{/if}}
+  {{/if}}
+  {{#if aria-label}}aria-label="{{aria-label}}"{{/if}}
+  {{#if class}}class="{{class}}"{{/if}}
+  href="{{href}}"
+>
+  {{#if aria-label}}
+    <span
+      aria-hidden="true"
+    >{{>@partial-block}}</span>
+  {{else}}
+    {{>@partial-block}}
+  {{/if}}
+</a>

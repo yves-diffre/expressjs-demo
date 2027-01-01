@@ -1,0 +1,33 @@
+post:
+  operationId: ui.userArticles.updateUserArticle
+  parameters:
+    - $ref: ../components/parameters/UserArticleId.yaml
+    - $ref: ../components/parameters/UserArticleSlug.yaml
+  requestBody:
+    content:
+      multipart/form-data:
+        schema:
+          allOf:
+            - $ref: ../components/schemas/UpdateUserArticleDto.yaml
+            - $ref: ../components/securitySchemes/csrfRequestBody.yaml
+    required: true
+  responses:
+    302:
+      $ref: ../components/responses/302.yaml
+    303:
+      $ref: ../components/responses/303.yaml
+    404:
+      $ref: ../components/responses/404.yaml
+    413:
+      $ref: ../components/responses/413.yaml
+    415:
+      $ref: ../components/responses/415.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - session: []
+  summary: Update the article of the user.
+  tags:
+    - UI

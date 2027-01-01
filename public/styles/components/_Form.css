@@ -1,0 +1,9 @@
+.Form {
+  > footer {
+    column-gap: var(--pico-grid-column-gap);
+    display: flex;
+    margin: 0 auto;
+    row-gap: var(--pico-grid-row-gap);
+    width: fit-content;
+  }
+}

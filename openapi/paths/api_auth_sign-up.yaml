@@ -1,0 +1,27 @@
+post:
+  operationId: api.auth.signUp
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/SignUpDto.yaml
+    required: true
+  responses:
+    200:
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/AuthToken.yaml
+    400:
+      $ref: ../components/responses/400.yaml
+    409:
+      $ref: ../components/responses/409.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Sign up the user.
+  tags:
+    - API

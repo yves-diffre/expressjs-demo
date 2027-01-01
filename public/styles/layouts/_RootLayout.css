@@ -1,0 +1,65 @@
+.RootLayout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  > footer {
+    font-size: 0.875em;
+    padding-block: var(--pico-block-spacing-vertical);
+    text-align: center;
+
+    > nav {
+      display: inline-flex;
+    }
+  }
+
+  > header {
+    background: var(--pico-background-color);
+    padding-block: var(--pico-block-spacing-vertical);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    > div {
+      > nav {
+        + form[role="search"] {
+          @media (width >= 1024px) {
+            display: none;
+          }
+        }
+
+        > form[role="search"] {
+          left: 50%;
+          position: absolute;
+          transform: translate(-50%, 50%);
+          width: 20rem;
+
+          @media (width < 1024px) {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  > main {
+    flex-grow: 1;
+
+    > :not(:last-child) {
+      margin-bottom: var(--pico-typography-spacing-vertical);
+    }
+  }
+
+  > [href="#content"] {
+    left: 50%;
+    position: fixed;
+    top: 0;
+    transform: translateX(-50%) translateY(-100%);
+    transition: transform var(--pico-transition);
+    z-index: 2;
+
+    &:focus {
+      transform: translateX(-50%) translateY(0%);
+    }
+  }
+}

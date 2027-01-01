@@ -1,0 +1,11 @@
+artillery-report/
+certs/
+coverage/
+dist/
+log/
+node_modules/
+playwright-report/
+test-results/
+.env
+openapi.html
+openapi.json

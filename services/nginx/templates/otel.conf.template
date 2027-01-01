@@ -1,0 +1,58 @@
+otel_exporter {
+  endpoint ${OTEL_HOST}:${OTEL_PORT_GRPC};
+}
+
+otel_service_name "${PROXY_NAME}";
+otel_span_attr "request.id" $request_id;
+otel_span_attr "upstream.addr" $upstream_addr;
+otel_span_name $request_method;
+
+map $status $severity {
+  ~^4 "WARN";
+  ~^5 "ERROR";
+  default "INFO";
+}
+log_format otel escape=json '{'
+  '"body": "$request_method $request_uri",'
+  '"client.address": "$remote_addr",'
+  '"client.port": "$remote_port",'
+  '"http.request.header.referer": "$http_referer",'
+  '"http.request.method": "$request_method",'
+  '"http.response.body.size": $body_bytes_sent,'
+  '"http.response.status_code": $status,'
+  '"http.server.request.duration": $request_time,'
+  '"network.protocol.name": "$server_protocol",'
+  '"parent_sampled": $otel_parent_sampled,'
+  '"server.address": "$host",'
+  '"server.port": "$server_port",'
+  '"severity": "$severity",'
+  '"span_id": "$otel_span_id",'
+  '"timestamp": "$time_iso8601",'
+  '"trace_id": "$otel_trace_id",'
+  '"url.path": "$uri",'
+  '"url.query": "$args",'
+  '"user_agent.original": "$http_user_agent"'
+'}';
+
+map $status $is_error {
+  ~^[2] 0;
+  default 1;
+}
+split_clients $request_id $is_sampled {
+  5% 1;
+  * 0;
+}
+
+map "$is_error:$is_sampled" $should_log {
+  "1:0" 1;
+  "0:1" 1;
+  default 0;
+}
+access_log /var/log/nginx/access.log otel if=$should_log;
+
+map "$is_error:$is_sampled" $should_trace {
+  "1:0" on;
+  "0:1" on;
+  default off;
+}
+otel_trace $should_trace;

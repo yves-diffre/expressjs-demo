@@ -1,0 +1,20 @@
+<div
+  class="FormGroup"
+>
+  <label
+    for="{{name}}-formControl"
+  >{{{t "components:FormGroup.label" context=(ternary required "required" "") label=label}}}</label>
+  {{>@partial-block
+    aria-errormessage=(concat "-" name "formError")
+    id=(concat "-" name "formControl")
+    invalid=invalid
+    name=name
+    required=required
+  }}
+  {{#if invalid}}
+    <small
+      id="{{name}}-formError"
+      role="alert"
+    >{{{errorMessage}}}</small>
+  {{/if}}
+</div>

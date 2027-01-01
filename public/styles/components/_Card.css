@@ -1,0 +1,18 @@
+.Card {
+  > :not(:last-child) {
+    margin-bottom: var(--pico-typography-spacing-vertical);
+  }
+
+  > footer {
+    > nav {
+      margin-inline-start: auto;
+      width: fit-content;
+    }
+  }
+
+  > header {
+    background: none;
+    margin-top: 0;
+    padding-block: 0;
+  }
+}

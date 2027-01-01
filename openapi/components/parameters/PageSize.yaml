@@ -1,0 +1,4 @@
+name: pageSize
+in: query
+schema:
+  $ref: ../schemas/Pagination.yaml#/properties/pageSize

@@ -1,0 +1,6 @@
+description: Found
+headers:
+  Location:
+    schema:
+      format: uri
+      type: string

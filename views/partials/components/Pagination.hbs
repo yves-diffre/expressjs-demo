@@ -1,0 +1,54 @@
+{{#if totalPages}}
+  <nav
+    aria-label="{{t 'components:Pagination.label'}}"
+    class="Pagination"
+  >
+    {{#paginate page pageSize totalPages}}
+      <ol>
+        <li>
+          <a
+            {{#if previous}}
+              aria-label="{{t 'components:Pagination.previous'}}"
+              href="{{previous.href}}"
+              rel="prev"
+            {{else}}
+              aria-disabled="true"
+              tabindex="-1"
+            {{/if}}
+          >«</a>
+        </li>
+        {{#each items as |item|}}
+          <li>
+            {{#if (equal item "…")}}
+              <span
+                aria-hidden="true"
+              >…</span>
+            {{else}}
+              <a
+                {{#if (equal item.page ../../page)}}aria-current="page"{{/if}}
+                aria-label="{{t 'components:Pagination.item' page=item.page}}"
+                href="{{item.href}}"
+              >{{page}}</a>
+            {{/if}}
+          </li>
+        {{/each}}
+        <li>
+          <a
+            {{#if next}}
+              aria-label="{{t 'components:Pagination.next'}}"
+              href="{{next.href}}"
+              rel="next"
+            {{else}}
+              aria-disabled="true"
+              tabindex="-1"
+            {{/if}}
+          >»</a>
+        </li>
+      </ol>
+    {{/paginate}}
+    {{#>components/VisuallyHidden
+      role="status"
+    }}{{t "components:Pagination.status" page=page totalPages=totalPages}}{{/components/VisuallyHidden}}
+    {{>@partial-block}}
+  </nav>
+{{/if}}

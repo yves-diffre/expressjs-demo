@@ -1,0 +1,8 @@
+[rules]
+disabled = ["js/function-nesting", "js/nested-ternary", "ts/redundant-type-alias"]
+enabled = []
+
+[thresholds]
+cognitive_complexity = 15
+function_lines = 250
+parameters = 7

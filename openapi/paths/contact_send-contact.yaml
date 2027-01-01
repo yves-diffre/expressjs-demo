@@ -1,0 +1,19 @@
+post:
+  operationId: ui.contact.sendContact
+  requestBody:
+    content:
+      application/x-www-form-urlencoded:
+        schema:
+          allOf:
+            - $ref: ../components/schemas/SendContactDto.yaml
+            - $ref: ../components/securitySchemes/csrfRequestBody.yaml
+    required: true
+  responses:
+    303:
+      $ref: ../components/responses/303.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Send the contact.
+  tags:
+    - UI

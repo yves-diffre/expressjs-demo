@@ -1,0 +1,68 @@
+{{#>components/Form
+  caption=true
+}}
+  {{#*inline "actions"}}
+    {{#>components/Button
+      formaction=(t "paths:contact_send-contact.url")
+      formmethod="post"
+      type="submit"
+    }}{{t "paths:contact_send-contact.post.name"}}{{/components/Button}}
+  {{/inline}}
+  <fieldset>
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:Contact.senderEmail.errorMessage")
+      invalid=bodyErrors.senderEmail
+      label=(t "schemas:Contact.senderEmail.label")
+      name="senderEmail"
+      required=true
+    }}
+      {{#>components/FormControl
+        autocomplete="email"
+        autofocus=true
+        schema=schema.properties.email
+        type="email"
+        value=body.senderEmail
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:Contact.senderName.errorMessage")
+      invalid=bodyErrors.senderName
+      label=(t "schemas:Contact.senderName.label")
+      name="senderName"
+      required=true
+    }}
+      {{#>components/FormControl
+        schema=schema.properties.senderName
+        type="text"
+        value=body.senderName
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:Contact.subject.errorMessage")
+      invalid=bodyErrors.subject
+      label=(t "schemas:Contact.subject.label")
+      name="subject"
+      required=true
+    }}
+      {{#>components/FormControl
+        schema=schema.properties.subject
+        type="text"
+        value=body.subject
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:Contact.text.errorMessage")
+      invalid=bodyErrors.text
+      label=(t "schemas:Contact.text.label")
+      name="text"
+      required=true
+    }}
+      {{#>components/FormControl
+        rows="10"
+        schema=schema.properties.text
+        type="textarea"
+        value=body.text
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+  </fieldset>
+{{/components/Form}}

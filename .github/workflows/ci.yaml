@@ -1,0 +1,48 @@
+name: CI
+jobs:
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+        with:
+          fetch-depth: 0
+      - name: Setup Node.js
+        uses: actions/setup-node@main
+        with:
+          cache: npm
+          cache-dependency-path: ./package-lock.json
+          node-version: lts/*
+      - name: Setup
+        run: |
+          cp ./.env.example ./.env
+          npm ci
+      - name: Lint
+        run: |
+          npm exec -- biome check
+          npm exec -- tsc
+      - name: Test
+        run: |
+          node \
+            --env-file=./.env \
+            --experimental-vm-modules \
+            ./node_modules/.bin/jest --runInBand
+      - name: Analyze
+        run: |
+          curl -fsSL https://github.com/lvaoliveira/sonda/releases/download/v0.4.1/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH" 2>/dev/null
+          sonda scan --config=./sonda.toml ./src
+      - name: Bundle
+        run: |
+          ./bundle.sh
+      - name: Upload artifact
+        if: success()
+        uses: actions/upload-artifact@main
+        with:
+          name: dist
+          path: ./dist
+    timeout-minutes: 5
+on:
+  - pull_request
+  - push

@@ -1,0 +1,122 @@
+<!--# if expr="$status = 403" -->
+  <!--#set var="detail" value="The resource could not be returned as the requestor is not authorized." -->
+  <!--#set var="title" value="Forbidden" -->
+<!--# elif expr="$status = 404" -->
+  <!--#set var="detail" value="The requested resource was not found." -->
+  <!--#set var="title" value="Not Found" -->
+<!--# elif expr="$status = 413" -->
+  <!--#set var="detail" value="The request content exceeds the maximum size allowed by the server." -->
+  <!--#set var="title" value="Content Too Large" -->
+<!--# elif expr="$status = 429" -->
+  <!--#set var="detail" value="Too many requests have been received. Please try again later." -->
+  <!--#set var="title" value="Too Many Requests" -->
+<!--# elif expr="$status = 502" -->
+  <!--#set var="detail" value="The server encountered an unexpected error while communicating with an upstream server." -->
+  <!--#set var="title" value="Bad Gateway" -->
+<!--# elif expr="$status = 503" -->
+  <!--#set var="detail" value="The service is currently unavailable." -->
+  <!--#set var="title" value="Service Unavailable" -->
+<!--# elif expr="$status = 504" -->
+  <!--#set var="detail" value="The server timed out while communicating with an upstream server." -->
+  <!--#set var="title" value="Gateway Timeout" -->
+<!--# else -->
+  <!--#set var="detail" value="The server encountered an unexpected error." -->
+  <!--#set var="title" value="Server Error" -->
+<!--# endif -->
+
+<!DOCTYPE html>
+<html
+  lang="en"
+>
+  <head>
+    <meta
+      charset="utf-8"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title><!--# echo var='title' --> - Express.js demo</title>
+    <meta
+      name="description"
+      content="<!--# echo var='detail' -->"
+    />
+    <link
+      rel="canonical"
+      href="<!--# echo var='request_uri' -->"
+    />
+    <meta
+      property="og:title"
+      content="<!--# echo var='title' --> - Express.js demo"
+    />
+    <meta
+      property="og:description"
+      content="<!--# echo var='detail' -->"
+    />
+    <meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      property="og:url"
+      content="<!--# echo var='request_uri' -->"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles/blades@3.1.1.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles/reset@0.0.0.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles/main@0.0.0.css"
+    />
+    <link
+      rel="icon"
+      href="/favicon.ico"
+      sizes="any"
+    />
+    <link
+      rel="icon"
+      href="/icon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/icon.png"
+    />
+    <link
+      rel="manifest"
+      href="/site.webmanifest"
+    />
+    <meta
+      name="color-scheme"
+      content="light dark"
+    />
+    <meta
+      name="theme-color"
+      content="#01aaff"
+    />
+  </head>
+  <body
+    class="RootLayout"
+  >
+    <a
+      class="Button"
+      href="#content"
+    >Skip to content</a>
+    <main
+      class="container ErrorLayout"
+      id="content"
+    >
+      <a
+        class="Logo"
+        href="/"
+      >Express.js demo</a>
+      <h1><!--# echo var='title' --></h1>
+      <div><!--# echo var='detail' --></div>
+    </main>
+  </body>
+</html>

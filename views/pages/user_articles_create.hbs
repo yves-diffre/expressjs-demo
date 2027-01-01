@@ -1,0 +1,18 @@
+{{#>features/userArticles/PageLayout
+  meta=(t "paths:user_articles_create.get.meta" returnObjects=true)
+  title=(t "paths:user_articles_create.get.title")
+}}
+  {{#>features/userArticles/CreateUserArticleForm}}{{/features/userArticles/CreateUserArticleForm}}
+  {{#*inline "schema"}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "name": "{{meta.title}}",
+        "url": "{{baseURL}}{{url}}"
+      }
+    </script>
+  {{/inline}}
+{{/features/userArticles/PageLayout}}

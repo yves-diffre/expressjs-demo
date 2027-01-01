@@ -1,0 +1,5 @@
+.Thumbnail {
+  max-height: 15em;
+  object-fit: cover;
+  width: 100%;
+}

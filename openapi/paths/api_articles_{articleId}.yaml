@@ -1,0 +1,21 @@
+get:
+  operationId: api.articles.getArticle
+  parameters:
+    - $ref: ../components/parameters/ArticleId.yaml
+  responses:
+    200:
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Article.yaml
+    404:
+      $ref: ../components/responses/404.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Get the article.
+  tags:
+    - API

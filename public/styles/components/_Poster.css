@@ -1,0 +1,5 @@
+.Poster {
+  max-height: 30em;
+  object-fit: cover;
+  width: 100%;
+}

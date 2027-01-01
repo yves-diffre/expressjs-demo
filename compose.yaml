@@ -1,0 +1,237 @@
+services:
+  app:
+    image: app:latest
+    build: .
+    depends_on:
+      floci:
+        condition: service_healthy
+      liquibase:
+        condition: service_completed_successfully
+      otel-collector:
+        condition: service_healthy
+      otel-lgtm:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      whodb:
+        condition: service_healthy
+    env_file: ./.env
+    environment:
+      CHOKIDAR_USEPOLLING: true
+    healthcheck:
+      interval: 10s
+      retries: 3
+      start_interval: 10s
+      start_period: 10s
+      test:
+        - CMD
+        - wget
+        - "--spider"
+        - "--tries=1"
+        - ${APP_URL}/api/health
+      timeout: 5s
+    ports:
+      - ${APP_PORT}:8000
+      - 9229:9229
+    restart: unless-stopped
+    volumes:
+      - ./bin:/www/bin:ro
+      - ./locales:/www/locales:ro
+      - ./public:/www/public:ro
+      - ./src:/www/src:ro
+      - ./views:/www/views:ro
+      - ./global.d.ts:/www/global.d.ts:ro
+      - ./tsconfig.json:/www/tsconfig.json:ro
+      - ./watch.sh:/www/watch.sh:ro
+  floci:
+    image: floci/floci:latest-compat
+    env_file: ./.env
+    environment:
+      FLOCI_BASE_URL: ${AWS_ENDPOINT_URL}
+      FLOCI_HOSTNAME: ${AWS_ENDPOINT_HOST}
+      FLOCI_PORT: ${AWS_ENDPOINT_PORT}
+      FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: true
+      FLOCI_SERVICES_S3_ENFORCE_AUTH: true
+      FLOCI_STORAGE_MODE: persistent
+      FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+    ports:
+      - ${AWS_ENDPOINT_PORT}:4566
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - ./services/floci/services:/etc/floci/init/ready.d/services:ro
+      - ./services/floci/init.sh:/etc/floci/init/ready.d/init.sh:ro
+  liquibase:
+    image: liquibase/liquibase:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - "-c"
+      - /docker-entrypoint-initdb.d/init.sh
+    env_file: ./.env
+    restart: no
+    volumes:
+      - ./services/liquibase/changes:/docker-entrypoint-initdb.d/changes:ro
+      - ./services/liquibase/changelog.xml:/docker-entrypoint-initdb.d/changelog.xml:ro
+      - ./services/liquibase/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+  nginx:
+    image: nginx:otel
+    depends_on:
+      app:
+        condition: service_healthy
+    env_file: ./.env
+    healthcheck:
+      interval: 10s
+      retries: 3
+      start_interval: 10s
+      start_period: 10s
+      test:
+        - CMD
+        - service
+        - nginx
+        - status
+      timeout: 5s
+    ports:
+      - 80:80
+      - 443:443
+    restart: unless-stopped
+    volumes:
+      - ./services/nginx/certs:/etc/nginx/certs:ro
+      - ./services/nginx/errors:/usr/share/nginx/html/errors:ro
+      - ./services/nginx/h5bp:/etc/nginx/h5bp:ro
+      - ./services/nginx/includes:/etc/nginx/includes:ro
+      - ./services/nginx/log:/var/log/nginx:rw
+      - ./services/nginx/templates:/etc/nginx/templates:ro
+      - ./services/nginx/mime.types:/etc/nginx/mime.types:ro
+      - ./services/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    command:
+      - "--config=/etc/otelcol-contrib/config.yaml"
+    depends_on:
+      otel-lgtm:
+        condition: service_healthy
+    env_file: ./.env
+    healthcheck:
+      interval: 10s
+      retries: 3
+      start_interval: 10s
+      start_period: 10s
+      test:
+        - CMD
+        - /otelcol-contrib
+        - validate
+        - "--config=/etc/otelcol-contrib/config.yaml"
+      timeout: 5s
+    ports:
+      - 13133:13133
+    restart: unless-stopped
+    volumes:
+      - ./services/nginx/log:/var/log/nginx:ro
+      - ./services/otel-collector/config.yaml:/etc/otelcol-contrib/config.yaml:ro
+  otel-lgtm:
+    image: grafana/otel-lgtm:latest
+    env_file: ./.env
+    environment:
+      ENABLE_LOGS_ALL: true
+    ports:
+      - 3000:3000
+      - ${OTEL_PORT_GRPC}:4317
+      - ${OTEL_PORT_HTTP}:4318
+    restart: unless-stopped
+  postgres:
+    image: postgres:latest
+    env_file: ./.env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DATABASE}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER}
+    healthcheck:
+      interval: 10s
+      retries: 3
+      start_interval: 10s
+      start_period: 10s
+      test:
+        - CMD
+        - pg_isready
+        - "--dbname=${POSTGRES_DATABASE}"
+        - "--username=${POSTGRES_ADMIN_USER}"
+      timeout: 5s
+    ports:
+      - ${POSTGRES_PORT}:5432
+    restart: unless-stopped
+    shm_size: 512mb
+    volumes:
+      - ./services/postgres/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+  redis:
+    image: redis:latest
+    command:
+      - "--appendonly"
+      - yes
+    entrypoint:
+      - /bin/sh
+      - "-c"
+      - /docker-entrypoint-initdb.d/init.sh
+    env_file: ./.env
+    healthcheck:
+      interval: 10s
+      retries: 3
+      start_interval: 10s
+      start_period: 10s
+      test:
+        - CMD
+        - redis-cli
+        - "--pass"
+        - ${REDIS_ADMIN_PASSWORD}
+        - "--user"
+        - ${REDIS_ADMIN_USER}
+        - ping
+      timeout: 5s
+    ports:
+      - ${REDIS_PORT}:6379
+    restart: unless-stopped
+    volumes:
+      - ./services/redis/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+  whodb:
+    image: clidey/whodb:latest
+    env_file: ./.env
+    environment:
+      WHODB_POSTGRES: |
+        [
+          {
+            "database": "${POSTGRES_DATABASE}",
+            "host": "${POSTGRES_HOST}",
+            "password": "${POSTGRES_ADMIN_PASSWORD}",
+            "port": "${POSTGRES_PORT}",
+            "user": "${POSTGRES_ADMIN_USER}"
+          }
+        ]
+      WHODB_REDIS: |
+        [
+          {
+            "database": "${REDIS_DATABASE}",
+            "host": "${REDIS_HOST}",
+            "password": "${REDIS_ADMIN_PASSWORD}",
+            "port": "${REDIS_PORT}",
+            "user": "${REDIS_ADMIN_USER}"
+          }
+        ]
+    healthcheck:
+      interval: 10s
+      retries: 3
+      start_interval: 10s
+      start_period: 10s
+      test:
+        - CMD
+        - wget
+        - "--spider"
+        - "--tries=1"
+        - http://whodb:8080/health
+      timeout: 5s
+    ports:
+      - 8080:8080
+    restart: unless-stopped

@@ -1,0 +1,20 @@
+additionalProperties: false
+properties:
+  description:
+    $ref: ./UserArticle.yaml#/properties/description
+  image:
+    format: binary
+    type: string
+  name:
+    $ref: ./UserArticle.yaml#/properties/name
+  status:
+    $ref: ./UserArticle.yaml#/properties/status
+  text:
+    $ref: ./UserArticle.yaml#/properties/text
+required:
+  - description
+  - image
+  - name
+  - status
+  - text
+type: object

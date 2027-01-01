@@ -1,0 +1,12 @@
+{{#>layouts/RootLayout
+  layout="PageLayout"
+}}
+  <header>
+    <h1>{{title}}</h1>
+    {{>header}}
+  </header>
+  {{#if description}}
+    <div>{{{sanitize description}}}</div>
+  {{/if}}
+  {{>@partial-block}}
+{{/layouts/RootLayout}}

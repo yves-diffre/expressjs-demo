@@ -1,0 +1,16 @@
+additionalProperties: false
+properties:
+  senderEmail:
+    $ref: ./Contact.yaml#/properties/senderEmail
+  senderName:
+    $ref: ./Contact.yaml#/properties/senderName
+  subject:
+    $ref: ./Contact.yaml#/properties/subject
+  text:
+    $ref: ./Contact.yaml#/properties/text
+required:
+  - senderEmail
+  - senderName
+  - subject
+  - text
+type: object

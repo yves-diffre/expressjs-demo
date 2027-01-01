@@ -1,0 +1,34 @@
+get:
+  operationId: ui.auth.renderSignInPage
+  responses:
+    200:
+      description: OK
+      content:
+        text/html:
+          schema:
+            type: string
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Render the “sign in” page.
+  tags:
+    - UI
+post:
+  operationId: ui.auth.signIn
+  requestBody:
+    content:
+      application/x-www-form-urlencoded:
+        schema:
+          allOf:
+            - $ref: ../components/schemas/SignInDto.yaml
+            - $ref: ../components/securitySchemes/csrfRequestBody.yaml
+    required: true
+  responses:
+    303:
+      $ref: ../components/responses/303.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Sign in the user.
+  tags:
+    - UI

@@ -1,0 +1,42 @@
+{{#>components/Form
+  caption=true
+}}
+  {{#*inline "actions"}}
+    {{#>components/Button
+      formaction=(t "paths:auth_sign-in.url")
+      formmethod="post"
+      type="submit"
+    }}{{t "paths:auth_sign-in.post.name"}}{{/components/Button}}
+  {{/inline}}
+  <fieldset>
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:User.email.errorMessage")
+      invalid=bodyErrors.email
+      label=(t "schemas:User.email.label")
+      name="email"
+      required=true
+    }}
+      {{#>components/FormControl
+        autocomplete="username"
+        autofocus=true
+        schema=schema.properties.email
+        type="email"
+        value=body.email
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:User.password.errorMessage")
+      invalid=bodyErrors.password
+      label=(t "schemas:User.password.label")
+      name="password"
+      required=true
+    }}
+      {{#>components/FormControl
+        autocomplete="current-password"
+        schema=schema.properties.password
+        type="password"
+        value=""
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+  </fieldset>
+{{/components/Form}}

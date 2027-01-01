@@ -1,0 +1,76 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`GET /api/user should get the user 1`] = `
+{
+  "email": "test@example.com",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "name": "Test",
+  "slug": "test",
+}
+`;
+
+exports[`GET /api/user should get the user 2`] = `[]`;
+
+exports[`GET /api/user should not get the user when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/user",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`GET /api/user should not get the user when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Cache retrieval failed",
+      "exception": {},
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/user should not get the user when the user is unauthenticated 1`] = `
+{
+  "code": "401-01",
+  "detail": "Access token not set or invalid, and the requested resource could not be returned.",
+  "instance": "/api/user",
+  "status": 401,
+  "title": "Unauthorized",
+  "type": "https://problems-registry.smartbear.com/unauthorized",
+}
+`;
+
+exports[`GET /api/user should not get the user when the user is unauthenticated 2`] = `
+[
+  [
+    {
+      "body": "Unauthorized",
+      "exception": {
+        "code": "401-01",
+        "status": 401,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;

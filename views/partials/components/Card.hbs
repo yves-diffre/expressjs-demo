@@ -1,0 +1,19 @@
+<article
+  class="Card"
+>
+  {{#>components/Thumbnail
+    alt=""
+    src=image
+  }}{{/components/Thumbnail}}
+  <header>
+    <h2>{{title}}</h2>
+    {{>header}}
+  </header>
+  {{#if description}}
+    <div>{{{sanitize description}}}</div>
+  {{/if}}
+  {{>@partial-block}}
+  <footer>
+    {{>nav}}
+  </footer>
+</article>

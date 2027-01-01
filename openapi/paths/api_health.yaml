@@ -1,0 +1,19 @@
+get:
+  operationId: api.health.getHealth
+  responses:
+    200:
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Health.yaml
+    503:
+      description: healthcheck failed
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Health.yaml
+  security: []
+  summary: Get the health.
+  tags:
+    - API

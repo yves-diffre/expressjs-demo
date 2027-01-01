@@ -1,0 +1,18 @@
+{{#>features/contact/PageLayout
+  meta=(t "paths:contact.get.meta" returnObjects=true)
+  title=(t "paths:contact.get.title")
+}}
+  {{#>features/contact/SendContactForm}}{{/features/contact/SendContactForm}}
+  {{#*inline "schema"}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "name": "{{meta.title}}",
+        "url": "{{baseURL}}{{url}}"
+      }
+    </script>
+  {{/inline}}
+{{/features/contact/PageLayout}}

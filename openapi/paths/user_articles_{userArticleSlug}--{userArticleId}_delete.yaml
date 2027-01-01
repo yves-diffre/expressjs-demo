@@ -1,0 +1,27 @@
+post:
+  operationId: ui.userArticles.deleteUserArticle
+  parameters:
+    - $ref: ../components/parameters/UserArticleId.yaml
+    - $ref: ../components/parameters/UserArticleSlug.yaml
+  requestBody:
+    content:
+      application/x-www-form-urlencoded:
+        schema:
+          $ref: ../components/securitySchemes/csrfRequestBody.yaml
+    required: true
+  responses:
+    302:
+      $ref: ../components/responses/302.yaml
+    303:
+      $ref: ../components/responses/303.yaml
+    404:
+      $ref: ../components/responses/404.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - session: []
+  summary: Delete the article of the user.
+  tags:
+    - UI

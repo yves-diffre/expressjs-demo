@@ -1,0 +1,82 @@
+{{#>components/Form
+  caption=true
+}}
+  {{#*inline "actions"}}
+    {{#>components/Button
+      formaction=(t "paths:user_articles_create.url")
+      formenctype="multipart/form-data"
+      formmethod="post"
+      type="submit"
+    }}{{t "paths:user_articles_create.post.name"}}{{/components/Button}}
+  {{/inline}}
+  <fieldset>
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.name.errorMessage")
+      invalid=bodyErrors.name
+      label=(t "schemas:UserArticle.name.label")
+      name="name"
+      required=true
+    }}
+      {{#>components/FormControl
+        autofocus=true
+        schema=schema.properties.name
+        type="text"
+        value=body.name
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.description.errorMessage")
+      invalid=bodyErrors.description
+      label=(t "schemas:UserArticle.description.label")
+      name="description"
+      required=true
+    }}
+      {{#>components/FormControl
+        rows="3"
+        schema=schema.properties.description
+        type="textarea"
+        value=body.description
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.status.errorMessage")
+      invalid=bodyErrors.status
+      label=(t "schemas:UserArticle.status.label")
+      name="status"
+      required=false
+    }}
+      {{#>components/FormSelect
+        schema=schema.properties.status
+        value=body.status
+      }}
+        {{t "schemas:UserArticle.status.text" context=option}}
+      {{/components/FormSelect}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.text.errorMessage")
+      invalid=bodyErrors.text
+      label=(t "schemas:UserArticle.text.label")
+      name="text"
+      required=true
+    }}
+      {{#>components/FormControl
+        rows="10"
+        schema=schema.properties.text
+        type="textarea"
+        value=body.text
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.image.errorMessage")
+      invalid=bodyErrors.image
+      label=(t "schemas:UserArticle.image.label")
+      name="image"
+      required=true
+    }}
+      {{#>components/FormControl
+        schema=schema.properties.image
+        type="file"
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+  </fieldset>
+{{/components/Form}}

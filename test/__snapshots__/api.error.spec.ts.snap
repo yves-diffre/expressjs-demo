@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`GET /api/404 should handle the error 1`] = `
+{
+  "code": "404-01",
+  "detail": "The requested resource was not found.",
+  "instance": "/api/404",
+  "status": 404,
+  "title": "Not Found",
+  "type": "https://problems-registry.smartbear.com/not-found",
+}
+`;
+
+exports[`GET /api/404 should handle the error 2`] = `
+[
+  [
+    {
+      "body": "Not Found",
+      "exception": {
+        "code": "404-01",
+        "status": 404,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;

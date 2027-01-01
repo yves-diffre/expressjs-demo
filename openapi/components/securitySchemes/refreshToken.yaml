@@ -1,0 +1,3 @@
+name: refresh_token
+in: cookie
+type: apiKey

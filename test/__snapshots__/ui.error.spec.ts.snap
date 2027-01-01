@@ -1,0 +1,105 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`GET /404 should handle the error 1`] = `
+"<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Not Found - Express.js demo</title>
+    <meta name="description" content="The requested resource was not found." />
+    <link rel="canonical" href="https://www.expressjs-demo.localhost/404" />
+    <meta property="og:title" content="Not Found - Express.js demo" />
+    <meta property="og:description" content="The requested resource was not found." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.expressjs-demo.localhost/404" />
+    <link rel="stylesheet" href="/styles/blades@3.1.1.css" />
+    <link rel="stylesheet" href="/styles/reset@0.0.0.css" />
+    <link rel="stylesheet" href="/styles/main@0.0.0.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#01aaff" />
+  </head>
+  <body class="RootLayout">
+    <a class="Button" href="#content">Skip to content</a>
+    <header>
+      <div class="container">
+        <nav>
+          <ul>
+            <li>
+              <a class="Logo" href="/">Express.js demo</a>
+            </li>
+          </ul>
+          <form action="/articles" class="Search" method="get" role="search">
+            <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+            <input aria-label="Search" title="Search" type="submit" value="" />
+          </form>
+          <ul aria-label="Primary actions">
+            <li>
+              <a href="/articles"> Articles</a>
+            </li>
+            <li>
+              <a href="/auth/sign-in"> Sign in</a>
+            </li>
+            <li>
+              <a class="Button" href="/auth/sign-up"> Sign up</a>
+            </li>
+          </ul>
+        </nav>
+        <form action="/articles" class="Search" method="get" role="search">
+          <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+          <input aria-label="Search" title="Search" type="submit" value="" />
+        </form>
+      </div>
+    </header>
+    <main class="container ErrorLayout" id="content">
+      <h1>Not Found</h1>
+      <div>The requested resource was not found.</div>
+    </main>
+    <footer>
+      <nav>
+        <ul aria-label="Secondary actions">
+          <li>
+            <span>Copyright © 2025 · Express.js</span>
+          </li>
+          <li>
+            <a href="/contact"> Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "copyrightHolder": "Express.js",
+        "copyrightYear": "2025",
+        "inLanguage": "en",
+        "name": "Express.js demo",
+        "url": "https://www.expressjs-demo.localhost"
+      }
+    </script>
+  </body>
+</html>
+"
+`;
+
+exports[`GET /404 should handle the error 2`] = `
+[
+  [
+    {
+      "body": "Not Found",
+      "exception": {
+        "code": "404-01",
+        "status": 404,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;

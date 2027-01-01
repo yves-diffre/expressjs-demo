@@ -1,0 +1,103 @@
+{{#>components/Form
+  caption=true
+}}
+  {{#*inline "actions"}}
+    {{#if (equal userArticle.status "Published")}}
+      {{#>components/A
+        aria-label=(t "paths:articles_{articleSlug}--{articleId}.get.label" context="user" userArticle=userArticle)
+        class="Button"
+        href=(t "paths:articles_{articleSlug}--{articleId}.url" articleId=userArticle.id articleSlug=userArticle.slug)
+      }}{{t "paths:articles_{articleSlug}--{articleId}.get.name" context="user"}}{{/components/A}}
+    {{/if}}
+    {{#>components/Button
+      formaction=(t "paths:user_articles_{userArticleSlug}--{userArticleId}_update.url" userArticleId=userArticle.id userArticleSlug=userArticle.slug)
+      formenctype="multipart/form-data"
+      formmethod="post"
+      type="submit"
+    }}{{t "paths:user_articles_{userArticleSlug}--{userArticleId}_update.post.name"}}{{/components/Button}}
+    {{#>components/Button
+      formaction=(t "paths:user_articles_{userArticleSlug}--{userArticleId}_delete.url" userArticleId=userArticle.id userArticleSlug=userArticle.slug)
+      formmethod="post"
+      formnovalidate=true
+      type="submit"
+    }}{{t "paths:user_articles_{userArticleSlug}--{userArticleId}_delete.post.name"}}{{/components/Button}}
+  {{/inline}}
+  <fieldset>
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.name.errorMessage")
+      invalid=bodyErrors.name
+      label=(t "schemas:UserArticle.name.label")
+      name="name"
+      required=true
+    }}
+      {{#>components/FormControl
+        autofocus=true
+        defaultValue=userArticle.name
+        schema=schema.properties.name
+        type="text"
+        value=body.name
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.description.errorMessage")
+      invalid=bodyErrors.description
+      label=(t "schemas:UserArticle.description.label")
+      name="description"
+      required=true
+    }}
+      {{#>components/FormControl
+        defaultValue=userArticle.description
+        rows="3"
+        schema=schema.properties.description
+        type="textarea"
+        value=body.description
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.status.errorMessage")
+      invalid=bodyErrors.status
+      label=(t "schemas:UserArticle.status.label")
+      name="status"
+      required=false
+    }}
+      {{#>components/FormSelect
+        defaultValue=userArticle.status
+        schema=schema.properties.status
+        value=body.status
+      }}
+        {{t "schemas:UserArticle.status.text" context=option}}
+      {{/components/FormSelect}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.text.errorMessage")
+      invalid=bodyErrors.text
+      label=(t "schemas:UserArticle.text.label")
+      name="text"
+      required=true
+    }}
+      {{#>components/FormControl
+        defaultValue=userArticle.text
+        rows="10"
+        schema=schema.properties.text
+        type="textarea"
+        value=body.text
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+    {{#>components/FormGroup
+      errorMessage=(t "schemas:UserArticle.image.errorMessage")
+      invalid=bodyErrors.image
+      label=(t "schemas:UserArticle.image.label")
+      name="image"
+      required=false
+    }}
+      {{#>components/Poster
+        alt=""
+        src=(resolve userArticle.image)
+      }}{{/components/Poster}}
+      {{#>components/FormControl
+        schema=schema.properties.image
+        type="file"
+      }}{{/components/FormControl}}
+    {{/components/FormGroup}}
+  </fieldset>
+{{/components/Form}}

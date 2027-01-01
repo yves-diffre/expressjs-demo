@@ -1,0 +1,10 @@
+additionalProperties: false
+properties:
+  status:
+    enum:
+      - error
+      - ok
+    type: string
+required:
+  - status
+type: object

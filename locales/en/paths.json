@@ -1,0 +1,225 @@
+{
+  "#content": {
+    "name": "Skip to content",
+    "url": "#content"
+  },
+  "_": {
+    "get": {
+      "description": "An <a href=\"https://expressjs.com\">Express.js</a> demo.",
+      "meta": {
+        "description": "An Express.js demo.",
+        "title": ""
+      },
+      "title": "Express.js demo"
+    },
+    "url": "/"
+  },
+  "articles": {
+    "get": {
+      "meta": {
+        "description": "View articles here.",
+        "description_search": "View articles about “{{search}}” here.",
+        "title": "Articles",
+        "title_search": "Articles about “{{search}}”"
+      },
+      "name": "Articles",
+      "title_one": "{{count, number}} article found",
+      "title_other": "{{count, number}} articles found",
+      "title_search_one": "{{count, number}} article about “{{search}}” found",
+      "title_search_other": "{{count, number}} articles about “{{search}}” found",
+      "title_search_zero": "{{count, number}} article about “{{search}}” found",
+      "title_zero": "{{count, number}} article found"
+    },
+    "url": "/articles"
+  },
+  "articles_{articleSlug}--{articleId}": {
+    "get": {
+      "label": "View article “{{article.name}}”",
+      "label_user": "View your article “{{userArticle.name}}”",
+      "menu": "Article “{{article.name}}” actions",
+      "meta": {
+        "description": "{{article.description}}",
+        "title": "{{article.name}} - Articles"
+      },
+      "name": "View",
+      "name_user": "View",
+      "title": "{{article.name}}"
+    },
+    "url": "/articles/{{articleSlug}}--{{articleId}}"
+  },
+  "auth_sign-in": {
+    "get": {
+      "errorMessage": {
+        "401-01": "Your session has expired. Please sign in to continue."
+      },
+      "meta": {
+        "description": "Sign in here.",
+        "title": "Sign in"
+      },
+      "name": "Sign in",
+      "title": "Sign in"
+    },
+    "post": {
+      "errorMessage": {
+        "400-01": "Please check your request and try again.",
+        "401-01": "Please check your email or password and try again.",
+        "403-01": "Your session has expired. Please try again.",
+        "422-02": "Please correct the following errors and try again.",
+        "500-01": "Sorry, an unexpected error occurred. Please try again."
+      },
+      "name": "Sign in",
+      "successMessage": "You’ve signed in successfully."
+    },
+    "url": "/auth/sign-in"
+  },
+  "auth_sign-out": {
+    "post": {
+      "errorMessage": {
+        "400-01": "Please check your request and try again.",
+        "403-01": "Your session has expired. Please try again.",
+        "500-01": "Sorry, an unexpected error occurred. Please try again."
+      },
+      "name": "Sign out",
+      "successMessage": "You’ve signed out successfully."
+    },
+    "url": "/auth/sign-out"
+  },
+  "auth_sign-up": {
+    "get": {
+      "meta": {
+        "description": "Sign up here.",
+        "title": "Sign up"
+      },
+      "name": "Sign up",
+      "title": "Sign up"
+    },
+    "post": {
+      "errorMessage": {
+        "400-01": "Please check your request and try again.",
+        "403-01": "Your session has expired. Please try again.",
+        "409-01": "There is already a user with this email address.",
+        "422-01": "Please correct the following errors and try again.",
+        "422-02": "Please correct the following errors and try again.",
+        "500-01": "Sorry, an unexpected error occurred. Please try again."
+      },
+      "name": "Sign up",
+      "successMessage": "Your account has been created successfully."
+    },
+    "url": "/auth/sign-up"
+  },
+  "contact": {
+    "get": {
+      "meta": {
+        "description": "Send your contact here.",
+        "title": "Contact"
+      },
+      "name": "Contact",
+      "title": "Contact"
+    },
+    "url": "/contact"
+  },
+  "contact_send-contact": {
+    "post": {
+      "errorMessage": {
+        "400-01": "Please check your request and try again.",
+        "403-01": "Your session has expired. Please try again.",
+        "422-02": "Please correct the following errors and try again.",
+        "500-01": "Sorry, an unexpected error occurred. Please try again."
+      },
+      "name": "Send",
+      "successMessage": "Your contact has been sent successfully."
+    },
+    "url": "/contact/send-contact"
+  },
+  "user": {
+    "get": {
+      "description": "Welcome to your personal space.",
+      "menu": "Your account",
+      "meta": {
+        "description": "View your home here.",
+        "title": "Your home"
+      },
+      "name": "Your home",
+      "title": "Hi {{user.name}} !"
+    },
+    "url": "/user"
+  },
+  "user_articles": {
+    "get": {
+      "meta": {
+        "description": "View your articles here.",
+        "title": "Your articles"
+      },
+      "name": "Your articles",
+      "title_one": "{{count, number}} article found",
+      "title_other": "{{count, number}} articles found",
+      "title_zero": "{{count, number}} article found"
+    },
+    "url": "/user/articles"
+  },
+  "user_articles_create": {
+    "get": {
+      "meta": {
+        "description": "Create an article here.",
+        "title": "Create an article - Your articles"
+      },
+      "name": "Create an article",
+      "title": "Create an article"
+    },
+    "post": {
+      "errorMessage": {
+        "400-01": "Please check your request and try again.",
+        "403-01": "Your session has expired. Please try again.",
+        "413-01": "Please check your request and try again.",
+        "415-01": "Please check your request and try again.",
+        "422-02": "Please correct the following errors and try again.",
+        "500-01": "Sorry, an unexpected error occurred. Please try again."
+      },
+      "name": "Create",
+      "successMessage": "Your article has been created successfully."
+    },
+    "url": "/user/articles/create"
+  },
+  "user_articles_{userArticleSlug}--{userArticleId}": {
+    "get": {
+      "label": "Update your article “{{userArticle.name}}”",
+      "menu": "Your article “{{userArticle.name}}” actions",
+      "meta": {
+        "description": "{{userArticle.description}}",
+        "title": "{{userArticle.name}} - Your articles"
+      },
+      "name": "Update",
+      "title": "{{userArticle.name}}"
+    },
+    "url": "/user/articles/{{userArticleSlug}}--{{userArticleId}}"
+  },
+  "user_articles_{userArticleSlug}--{userArticleId}_delete": {
+    "post": {
+      "errorMessage": {
+        "400-01": "Please check your request and try again.",
+        "403-01": "Your session has expired. Please try again.",
+        "422-02": "Please correct the following errors and try again.",
+        "500-01": "Sorry, an unexpected error occurred. Please try again."
+      },
+      "label": "Delete your article “{{userArticle.name}}”",
+      "name": "Delete",
+      "successMessage": "Your article has been deleted successfully."
+    },
+    "url": "/user/articles/{{userArticleSlug}}--{{userArticleId}}/delete"
+  },
+  "user_articles_{userArticleSlug}--{userArticleId}_update": {
+    "post": {
+      "errorMessage": {
+        "400-01": "Please check your request and try again.",
+        "403-01": "Your session has expired. Please try again.",
+        "413-01": "Please check your request and try again.",
+        "415-01": "Please check your request and try again.",
+        "422-02": "Please correct the following errors and try again.",
+        "500-01": "Sorry, an unexpected error occurred. Please try again."
+      },
+      "name": "Update",
+      "successMessage": "Your article has been updated successfully."
+    },
+    "url": "/user/articles/{{userArticleSlug}}--{{userArticleId}}/update"
+  }
+}

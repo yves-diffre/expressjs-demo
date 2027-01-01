@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html
+  lang="{{t 'app:inLanguage'}}"
+>
+  <head>
+    <meta
+      charset="utf-8"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>{{meta.title}}{{ternary meta.title " - " ""}}{{t "app:name"}}</title>
+    <meta
+      name="description"
+      content="{{meta.description}}"
+    />
+    <link
+      rel="canonical"
+      href="{{baseURL}}{{url}}"
+    />
+    <meta
+      property="og:title"
+      content="{{meta.title}}{{ternary meta.title " - " ""}}{{t "app:name"}}"
+    />
+    <meta
+      property="og:description"
+      content="{{meta.description}}"
+    />
+    <meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      property="og:url"
+      content="{{baseURL}}{{url}}"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles/blades@3.1.1.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles/reset@0.0.0.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles/main@0.0.0.css"
+    />
+    <link
+      rel="icon"
+      href="/favicon.ico"
+      sizes="any"
+    />
+    <link
+      rel="icon"
+      href="/icon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/icon.png"
+    />
+    <link
+      rel="manifest"
+      href="/site.webmanifest"
+    />
+    <meta
+      name="color-scheme"
+      content="light dark"
+    />
+    <meta
+      name="theme-color"
+      content="#01aaff"
+    />
+  </head>
+  <body
+    class="RootLayout"
+  >
+    <a
+      class="Button"
+      href="{{t 'paths:#content.url'}}"
+    >{{t "paths:#content.name"}}</a>
+    <header>
+      <div
+        class="container"
+      >
+        <nav>
+          <ul>
+            <li>
+              {{#>components/Logo}}{{/components/Logo}}
+            </li>
+          </ul>
+          {{#>components/Search}}{{/components/Search}}
+          <ul
+            aria-label="{{t 'layouts:RootLayout.header.menu'}}"
+          >
+            <li>
+              {{#>components/A
+                href=(t "paths:articles.url")
+              }}{{t "paths:articles.get.name"}}{{/components/A}}
+            </li>
+            {{#if user}}
+              <li>
+                <details
+                  class="dropdown"
+                >
+                  <summary
+                    class="Button"
+                  >{{t "paths:user.get.menu"}}</summary>
+                  <ul
+                    dir="rtl"
+                  >
+                    <li>
+                      {{#>components/A
+                        exact=true
+                        href=(t "paths:user.url")
+                      }}{{t "paths:user.get.name"}}{{/components/A}}
+                    </li>
+                    <li>
+                      {{#>components/A
+                        exact=true
+                        href=(t "paths:user_articles.url")
+                      }}{{t "paths:user_articles.get.name"}}{{/components/A}}
+                    </li>
+                    <li>
+                      {{#>components/A
+                        exact=true
+                        href=(t "paths:user_articles_create.url")
+                      }}{{t "paths:user_articles_create.get.name"}}{{/components/A}}
+                    </li>
+                    <li>
+                      {{#>features/auth/SignOutForm}}{{/features/auth/SignOutForm}}
+                    </li>
+                  </ul>
+                </details>
+              </li>
+            {{else}}
+              <li>
+                {{#>components/A
+                  href=(t "paths:auth_sign-in.url")
+                }}{{t "paths:auth_sign-in.get.name"}}{{/components/A}}
+              </li>
+              <li>
+                {{#>components/A
+                  class="Button"
+                  href=(t "paths:auth_sign-up.url")
+                }}{{t "paths:auth_sign-up.get.name"}}{{/components/A}}
+              </li>
+            {{/if}}
+          </ul>
+        </nav>
+        {{#>components/Search}}{{/components/Search}}
+      </div>
+    </header>
+    {{#if flash}}
+      <div
+        class="container"
+      >
+        {{#>components/Alert
+          type=flash.type
+        }}{{{flash.message}}}{{/components/Alert}}
+      </div>
+    {{/if}}
+    <main
+      class="container {{layout}}"
+      id="content"
+    >
+      {{>@partial-block}}
+    </main>
+    <footer>
+      <nav>
+        <ul
+          aria-label="{{t 'layouts:RootLayout.footer.menu'}}"
+        >
+          <li>
+            <span>Copyright © {{t "app:copyright.year"}} · {{t "app:copyright.holder"}}</span>
+          </li>
+          <li>
+            {{#>components/A
+              href=(t "paths:contact.url")
+            }}{{t "paths:contact.get.name"}}{{/components/A}}
+          </li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "copyrightHolder": "{{t 'app:copyright.holder'}}",
+        "copyrightYear": "{{t 'app:copyright.year'}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "name": "{{t 'app:name'}}",
+        "url": "{{baseURL}}"
+      }
+    </script>
+    {{>schema}}
+  </body>
+</html>

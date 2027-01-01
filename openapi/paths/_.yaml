@@ -1,0 +1,15 @@
+get:
+  operationId: ui.home.renderHomePage
+  responses:
+    200:
+      description: OK
+      content:
+        text/html:
+          schema:
+            type: string
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Render the “home” page.
+  tags:
+    - UI

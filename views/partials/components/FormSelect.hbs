@@ -1,0 +1,22 @@
+<select
+  {{#if invalid}}
+    aria-errormessage="{{aria-errormessage}}"
+    aria-invalid="true"
+  {{/if}}
+  {{#if autofocus}}autofocus{{/if}}
+  class="FormSelect"
+  id="{{id}}"
+  name="{{name}}"
+  {{#if required}}required{{/if}}
+>
+  {{#each schema.enum as |option|}}
+    <option
+      {{#if (equal option (normalize (coalesce ../value ../defaultValue)))}}selected{{/if}}
+      value="{{option}}"
+    >
+      {{>@partial-block
+        option=option
+      }}
+    </option>
+  {{/each}}
+</select>

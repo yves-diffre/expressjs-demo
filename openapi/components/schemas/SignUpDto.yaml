@@ -1,0 +1,20 @@
+additionalProperties: false
+properties:
+  email:
+    $ref: ./User.yaml#/properties/email
+  name:
+    $ref: ./User.yaml#/properties/name
+  password:
+    maxLength: 64
+    minLength: 8
+    pattern: ^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d]).+$
+    type: string
+  passwordConfirmation:
+    minLength: 1
+    type: string
+required:
+  - email
+  - name
+  - password
+  - passwordConfirmation
+type: object

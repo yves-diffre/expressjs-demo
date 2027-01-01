@@ -1,0 +1,37 @@
+a {
+  &[aria-disabled="true"] {
+    opacity: var(--pico-form-element-disabled-opacity);
+    pointer-events: none;
+  }
+}
+
+header {
+  > :not(:last-child) {
+    margin-bottom: calc(var(--pico-typography-spacing-vertical) * 0.25);
+  }
+
+  > ul {
+    color: var(--pico-muted-color);
+    font-size: 1rem;
+    list-style: none;
+    padding: 0;
+
+    > li {
+      display: inline;
+
+      &:not(:last-child) {
+        &::after {
+          content: " ·";
+        }
+      }
+    }
+  }
+}
+
+nav {
+  a.button,
+  details.dropdown,
+  [type="submit"] {
+    margin: 0;
+  }
+}

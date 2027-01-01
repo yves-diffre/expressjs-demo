@@ -1,0 +1,77 @@
+{
+  "400-01": {
+    "detail": "The request is invalid or malformed.",
+    "title": "Bad Request",
+    "type": "https://problems-registry.smartbear.com/bad-request"
+  },
+  "401-01": {
+    "detail": "Access token not set or invalid, and the requested resource could not be returned.",
+    "title": "Unauthorized",
+    "type": "https://problems-registry.smartbear.com/unauthorized"
+  },
+  "403-01": {
+    "detail": "The resource could not be returned as the requestor is not authorized.",
+    "title": "Forbidden",
+    "type": "https://problems-registry.smartbear.com/forbidden"
+  },
+  "404-01": {
+    "detail": "The requested resource was not found.",
+    "title": "Not Found",
+    "type": "https://problems-registry.smartbear.com/not-found"
+  },
+  "409-01": {
+    "detail": "The resource being created already exists.",
+    "title": "Already exists",
+    "type": "https://problems-registry.smartbear.com/already-exists"
+  },
+  "413-01": {
+    "detail": "The request content exceeds the maximum size allowed by the server.",
+    "title": "Content Too Large",
+    "type": "about:blank"
+  },
+  "415-01": {
+    "detail": "The request content type is not supported.",
+    "title": "Unsupported Media Type",
+    "type": "about:blank"
+  },
+  "422-01": {
+    "detail": "The request body is invalid and not meeting business rules.",
+    "title": "Business Rule Violation",
+    "type": "https://problems-registry.smartbear.com/business-rule-violation"
+  },
+  "422-02": {
+    "detail": "The request is not valid.",
+    "title": "Validation Error",
+    "type": "https://problems-registry.smartbear.com/validation-error"
+  },
+  "429-01": {
+    "detail": "Too many requests have been received. Please try again later.",
+    "title": "Too Many Requests",
+    "type": "about:blank"
+  },
+  "499-01": {
+    "detail": "The client closed the connection before the server could return a response.",
+    "title": "Client Closed Request",
+    "type": "about:blank"
+  },
+  "500-01": {
+    "detail": "The server encountered an unexpected error.",
+    "title": "Server Error",
+    "type": "https://problems-registry.smartbear.com/server-error"
+  },
+  "502-01": {
+    "detail": "The server encountered an unexpected error while communicating with an upstream server.",
+    "title": "Bad Gateway",
+    "type": "about:blank"
+  },
+  "503-01": {
+    "detail": "The service is currently unavailable.",
+    "title": "Service Unavailable",
+    "type": "https://problems-registry.smartbear.com/service-unavailable"
+  },
+  "504-01": {
+    "detail": "The server timed out while communicating with an upstream server.",
+    "title": "Gateway Timeout",
+    "type": "about:blank"
+  }
+}

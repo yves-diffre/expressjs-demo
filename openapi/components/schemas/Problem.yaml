@@ -1,0 +1,44 @@
+additionalProperties: false
+properties:
+  code:
+    minLength: 1
+    type: string
+  detail:
+    minLength: 1
+    type: string
+  errors:
+    items:
+      additionalProperties: false
+      properties:
+        detail:
+          minLength: 1
+          type: string
+        parameter:
+          minLength: 1
+          type: string
+        pointer:
+          minLength: 1
+          type: string
+      required:
+        - detail
+      type: object
+    type: array
+  instance:
+    minLength: 1
+    type: string
+  status:
+    type: integer
+  title:
+    minLength: 1
+    type: string
+  type:
+    format: uri
+    type: string
+required:
+  - code
+  - detail
+  - instance
+  - status
+  - title
+  - type
+type: object

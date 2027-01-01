@@ -1,0 +1,5 @@
+name: userArticleId
+in: path
+required: true
+schema:
+  $ref: ../schemas/UserArticle.yaml#/properties/id

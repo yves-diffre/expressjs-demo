@@ -1,0 +1,38 @@
+{{#>features/articles/PageLayout
+  description=article.description
+  meta=(t "paths:articles_{articleSlug}--{articleId}.get.meta" article=article returnObjects=true)
+  title=(t "paths:articles_{articleSlug}--{articleId}.get.title" article=article)
+}}
+  {{#>components/Poster
+    alt=""
+    src=(resolve article.image)
+  }}{{/components/Poster}}
+  <div>{{{sanitize article.text}}}</div>
+  {{#*inline "schema"}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemPage",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "mainEntity": {
+          "@type": "Article",
+          "author": "{{article.author.name}}",
+          {{#if article.dateModified}}
+            {{#unless (equal (getTime article.dateModified) (getTime article.datePublished))}}
+              "dateModified": "{{toISOString article.dateModified}}",
+            {{/unless}}
+          {{/if}}
+          "datePublished": "{{toISOString article.datePublished}}",
+          "description": "{{article.description}}",
+          "identifier": "{{article.id}}",
+          "image": "{{article.image}}",
+          "name": "{{article.name}}",
+          "text": "{{article.text}}"
+        },
+        "name": "{{meta.title}}",
+        "url": "{{baseURL}}{{url}}"
+      }
+    </script>
+  {{/inline}}
+{{/features/articles/PageLayout}}

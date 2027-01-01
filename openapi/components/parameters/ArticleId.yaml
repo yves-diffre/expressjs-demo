@@ -1,0 +1,5 @@
+name: articleId
+in: path
+required: true
+schema:
+  $ref: ../schemas/Article.yaml#/properties/id

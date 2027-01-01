@@ -1,0 +1,8 @@
+description: Content Too Large
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml
+  text/html:
+    schema:
+      type: string

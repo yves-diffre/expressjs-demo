@@ -1,0 +1,1666 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`DELETE /api/user/articles/{userArticleId} should delete the article of the user 1`] = `{}`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should delete the article of the user 2`] = `
+[
+  [
+    {
+      "body": "Object deletion failed",
+      "exception": {},
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should delete the article of the user 3`] = `
+[
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Bucket": "expressjs-demo",
+        "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "DeleteObject",
+        {
+          "http": [
+            "DELETE",
+            "/{Key+}?x-id=DeleteObject",
+            204,
+          ],
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+]
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when an unexpected error occurred 3`] = `[]`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when it is not found 1`] = `
+{
+  "code": "404-01",
+  "detail": "The requested resource was not found.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 404,
+  "title": "Not Found",
+  "type": "https://problems-registry.smartbear.com/not-found",
+}
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when it is not found 2`] = `
+[
+  [
+    {
+      "body": "User article not found",
+      "exception": {
+        "code": "404-01",
+        "status": 404,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when it is not found 3`] = `[]`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the URL is invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must match format "uuid"",
+      "parameter": "userArticleId",
+    },
+  ],
+  "instance": "/api/user/articles/422-02",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the URL is invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must match format "uuid"",
+            "parameter": "userArticleId",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the URL is invalid 3`] = `[]`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the URL is not found 1`] = `
+{
+  "code": "404-01",
+  "detail": "The requested resource was not found.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 404,
+  "title": "Not Found",
+  "type": "https://problems-registry.smartbear.com/not-found",
+}
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the URL is not found 2`] = `
+[
+  [
+    {
+      "body": "User article not found",
+      "exception": {
+        "code": "404-01",
+        "status": 404,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the URL is not found 3`] = `[]`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the user is unauthenticated 1`] = `
+{
+  "code": "401-01",
+  "detail": "Access token not set or invalid, and the requested resource could not be returned.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 401,
+  "title": "Unauthorized",
+  "type": "https://problems-registry.smartbear.com/unauthorized",
+}
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the user is unauthenticated 2`] = `
+[
+  [
+    {
+      "body": "Unauthorized",
+      "exception": {
+        "code": "401-01",
+        "status": 401,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`DELETE /api/user/articles/{userArticleId} should not delete the article of the user when the user is unauthenticated 3`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 2 with page size set to 1 1`] = `
+{
+  "items": [
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": null,
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Draft article",
+      "slug": "draft-article",
+      "status": "Draft",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 2,
+  "pageSize": 1,
+  "totalItems": 13,
+  "totalPages": 13,
+}
+`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 2 with page size set to 1 2`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 2 with page size set to 1 3`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 2 with page size set to 10 1`] = `
+{
+  "items": [
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 2,
+  "pageSize": 10,
+  "totalItems": 13,
+  "totalPages": 2,
+}
+`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 2 with page size set to 10 2`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 2 with page size set to 10 3`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 6 with page size set to 1 1`] = `
+{
+  "items": [
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 6,
+  "pageSize": 1,
+  "totalItems": 13,
+  "totalPages": 13,
+}
+`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 6 with page size set to 1 2`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 6 with page size set to 1 3`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 12 with page size set to 1 1`] = `
+{
+  "items": [
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 12,
+  "pageSize": 1,
+  "totalItems": 13,
+  "totalPages": 13,
+}
+`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 12 with page size set to 1 2`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user on page 12 with page size set to 1 3`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user with default pagination 1`] = `
+{
+  "items": [
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": null,
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Test (API)",
+      "slug": "test-api",
+      "status": "Draft",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": null,
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Draft article",
+      "slug": "draft-article",
+      "status": "Draft",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": "1970-01-01T00:00:00.000Z",
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Published article",
+      "slug": "published-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "dateCreated": "1970-01-01T00:00:00.000Z",
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "status": "Published",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "totalItems": 13,
+  "totalPages": 2,
+}
+`;
+
+exports[`GET /api/user/articles should get the articles of the user with default pagination 2`] = `[]`;
+
+exports[`GET /api/user/articles should get the articles of the user with default pagination 3`] = `[]`;
+
+exports[`GET /api/user/articles should not get the articles of the user when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/user/articles",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`GET /api/user/articles should not get the articles of the user when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/user/articles should not get the articles of the user when an unexpected error occurred 3`] = `[]`;
+
+exports[`GET /api/user/articles should not get the articles of the user when the parameters are invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must be >= 1",
+      "parameter": "page",
+    },
+    {
+      "detail": "must be <= 100",
+      "parameter": "pageSize",
+    },
+  ],
+  "instance": "/api/user/articles?page=0&pageSize=101",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`GET /api/user/articles should not get the articles of the user when the parameters are invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must be >= 1",
+            "parameter": "page",
+          },
+          {
+            "detail": "must be <= 100",
+            "parameter": "pageSize",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/user/articles should not get the articles of the user when the parameters are invalid 3`] = `[]`;
+
+exports[`GET /api/user/articles should not get the articles of the user when the user is unauthenticated 1`] = `
+{
+  "code": "401-01",
+  "detail": "Access token not set or invalid, and the requested resource could not be returned.",
+  "instance": "/api/user/articles",
+  "status": 401,
+  "title": "Unauthorized",
+  "type": "https://problems-registry.smartbear.com/unauthorized",
+}
+`;
+
+exports[`GET /api/user/articles should not get the articles of the user when the user is unauthenticated 2`] = `
+[
+  [
+    {
+      "body": "Unauthorized",
+      "exception": {
+        "code": "401-01",
+        "status": 401,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/user/articles should not get the articles of the user when the user is unauthenticated 3`] = `[]`;
+
+exports[`GET /api/user/articles/{userArticleId} should get the article of the user 1`] = `
+{
+  "dateCreated": "1970-01-01T00:00:00.000Z",
+  "dateModified": null,
+  "datePublished": null,
+  "description": "Lorem ipsum dolor.",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+  "name": "Test (API)",
+  "slug": "test-api",
+  "status": "Draft",
+  "text": "Lorem ipsum dolor sit amet consectetur.",
+}
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should get the article of the user 2`] = `[]`;
+
+exports[`GET /api/user/articles/{userArticleId} should get the article of the user 3`] = `[]`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Cache retrieval failed",
+      "exception": {},
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when an unexpected error occurred 3`] = `[]`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the URL is invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must match format "uuid"",
+      "parameter": "userArticleId",
+    },
+  ],
+  "instance": "/api/user/articles/422-02",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the URL is invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must match format "uuid"",
+            "parameter": "userArticleId",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the URL is invalid 3`] = `[]`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the URL is not found 1`] = `
+{
+  "code": "404-01",
+  "detail": "The requested resource was not found.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 404,
+  "title": "Not Found",
+  "type": "https://problems-registry.smartbear.com/not-found",
+}
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the URL is not found 2`] = `
+[
+  [
+    {
+      "body": "User article not found",
+      "exception": {
+        "code": "404-01",
+        "status": 404,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the URL is not found 3`] = `[]`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the user is unauthenticated 1`] = `
+{
+  "code": "401-01",
+  "detail": "Access token not set or invalid, and the requested resource could not be returned.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 401,
+  "title": "Unauthorized",
+  "type": "https://problems-registry.smartbear.com/unauthorized",
+}
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the user is unauthenticated 2`] = `
+[
+  [
+    {
+      "body": "Unauthorized",
+      "exception": {
+        "code": "401-01",
+        "status": 401,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/user/articles/{userArticleId} should not get the article of the user when the user is unauthenticated 3`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when an unexpected error occurred 3`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when it is not found 1`] = `
+{
+  "code": "404-01",
+  "detail": "The requested resource was not found.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 404,
+  "title": "Not Found",
+  "type": "https://problems-registry.smartbear.com/not-found",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when it is not found 2`] = `
+[
+  [
+    {
+      "body": "User article not found",
+      "exception": {
+        "code": "404-01",
+        "status": 404,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when it is not found 3`] = `
+[
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Body": {
+          "data": [],
+          "type": "Buffer",
+        },
+        "Bucket": "expressjs-demo",
+        "ContentType": "image/jpeg",
+        "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "PutObject",
+        {
+          "http": [
+            "PUT",
+            "/{Key+}?x-id=PutObject",
+            200,
+          ],
+          "httpChecksum": "-",
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Bucket": "expressjs-demo",
+        "Delete": {
+          "Objects": [
+            {
+              "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+            },
+          ],
+        },
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "DeleteObjects",
+        {
+          "http": [
+            "POST",
+            "/?delete",
+            200,
+          ],
+          "httpChecksum": "-",
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the URL is invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must match format "uuid"",
+      "parameter": "userArticleId",
+    },
+  ],
+  "instance": "/api/user/articles/422-02",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the URL is invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must match format "uuid"",
+            "parameter": "userArticleId",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the URL is invalid 3`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the URL is not found 1`] = `
+{
+  "code": "404-01",
+  "detail": "The requested resource was not found.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 404,
+  "title": "Not Found",
+  "type": "https://problems-registry.smartbear.com/not-found",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the URL is not found 2`] = `
+[
+  [
+    {
+      "body": "User article not found",
+      "exception": {
+        "code": "404-01",
+        "status": 404,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the URL is not found 3`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the body is empty 1`] = `
+{
+  "code": "400-01",
+  "detail": "The request is invalid or malformed.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 400,
+  "title": "Bad Request",
+  "type": "https://problems-registry.smartbear.com/bad-request",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the body is empty 2`] = `
+[
+  [
+    {
+      "body": "Bad Request",
+      "exception": {
+        "code": "400-01",
+        "status": 400,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the body is empty 3`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the body is invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/description",
+    },
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/name",
+    },
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/text",
+    },
+  ],
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the body is invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/description",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/name",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/text",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the body is invalid 3`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the image type is unauthorized 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must be equal to one of the allowed content types",
+      "pointer": "#/image",
+    },
+  ],
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the image type is unauthorized 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must be equal to one of the allowed content types",
+            "pointer": "#/image",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the image type is unauthorized 3`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the upload failed 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the upload failed 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the upload failed 3`] = `
+[
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Body": {
+          "data": [],
+          "type": "Buffer",
+        },
+        "Bucket": "expressjs-demo",
+        "ContentType": "image/jpeg",
+        "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "PutObject",
+        {
+          "http": [
+            "PUT",
+            "/{Key+}?x-id=PutObject",
+            200,
+          ],
+          "httpChecksum": "-",
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the user is unauthenticated 1`] = `
+{
+  "code": "401-01",
+  "detail": "Access token not set or invalid, and the requested resource could not be returned.",
+  "instance": "/api/user/articles/00000000-0000-0000-0000-000000000000",
+  "status": 401,
+  "title": "Unauthorized",
+  "type": "https://problems-registry.smartbear.com/unauthorized",
+}
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the user is unauthenticated 2`] = `
+[
+  [
+    {
+      "body": "Unauthorized",
+      "exception": {
+        "code": "401-01",
+        "status": 401,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should not update the article of the user when the user is unauthenticated 3`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should update the article of the user 1`] = `{}`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should update the article of the user 2`] = `
+[
+  [
+    {
+      "body": "Cache deletion failed",
+      "exception": {},
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should update the article of the user 3`] = `
+[
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Body": {
+          "data": [],
+          "type": "Buffer",
+        },
+        "Bucket": "expressjs-demo",
+        "ContentType": "image/jpeg",
+        "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "PutObject",
+        {
+          "http": [
+            "PUT",
+            "/{Key+}?x-id=PutObject",
+            200,
+          ],
+          "httpChecksum": "-",
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Bucket": "expressjs-demo",
+        "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "DeleteObject",
+        {
+          "http": [
+            "DELETE",
+            "/{Key+}?x-id=DeleteObject",
+            204,
+          ],
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+]
+`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should update the article of the user when the image is missing 1`] = `{}`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should update the article of the user when the image is missing 2`] = `[]`;
+
+exports[`PATCH /api/user/articles/{userArticleId} should update the article of the user when the image is missing 3`] = `[]`;
+
+exports[`POST /api/user/articles should create an article of the user 1`] = `{}`;
+
+exports[`POST /api/user/articles should create an article of the user 2`] = `[]`;
+
+exports[`POST /api/user/articles should create an article of the user 3`] = `
+[
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Body": {
+          "data": [],
+          "type": "Buffer",
+        },
+        "Bucket": "expressjs-demo",
+        "ContentType": "image/jpeg",
+        "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "PutObject",
+        {
+          "http": [
+            "PUT",
+            "/{Key+}?x-id=PutObject",
+            200,
+          ],
+          "httpChecksum": "-",
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/user/articles",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when an unexpected error occurred 3`] = `
+[
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Body": {
+          "data": [],
+          "type": "Buffer",
+        },
+        "Bucket": "expressjs-demo",
+        "ContentType": "image/jpeg",
+        "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "PutObject",
+        {
+          "http": [
+            "PUT",
+            "/{Key+}?x-id=PutObject",
+            200,
+          ],
+          "httpChecksum": "-",
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Bucket": "expressjs-demo",
+        "Delete": {
+          "Objects": [
+            {
+              "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+            },
+          ],
+        },
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "DeleteObjects",
+        {
+          "http": [
+            "POST",
+            "/?delete",
+            200,
+          ],
+          "httpChecksum": "-",
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the body is empty 1`] = `
+{
+  "code": "400-01",
+  "detail": "The request is invalid or malformed.",
+  "instance": "/api/user/articles",
+  "status": 400,
+  "title": "Bad Request",
+  "type": "https://problems-registry.smartbear.com/bad-request",
+}
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the body is empty 2`] = `
+[
+  [
+    {
+      "body": "Bad Request",
+      "exception": {
+        "code": "400-01",
+        "status": 400,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the body is empty 3`] = `[]`;
+
+exports[`POST /api/user/articles should not create an article of the user when the body is invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must have required property image",
+      "pointer": "#/image",
+    },
+    {
+      "detail": "must have required property status",
+      "pointer": "#/status",
+    },
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/description",
+    },
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/name",
+    },
+    {
+      "detail": "must NOT be shorter than 1 character",
+      "pointer": "#/text",
+    },
+  ],
+  "instance": "/api/user/articles",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the body is invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must have required property image",
+            "pointer": "#/image",
+          },
+          {
+            "detail": "must have required property status",
+            "pointer": "#/status",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/description",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/name",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/text",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the body is invalid 3`] = `[]`;
+
+exports[`POST /api/user/articles should not create an article of the user when the image is missing 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must have required property image",
+      "pointer": "#/image",
+    },
+  ],
+  "instance": "/api/user/articles",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the image is missing 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must have required property image",
+            "pointer": "#/image",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the image is missing 3`] = `[]`;
+
+exports[`POST /api/user/articles should not create an article of the user when the image type is unauthorized 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must be equal to one of the allowed content types",
+      "pointer": "#/image",
+    },
+  ],
+  "instance": "/api/user/articles",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the image type is unauthorized 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must be equal to one of the allowed content types",
+            "pointer": "#/image",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the image type is unauthorized 3`] = `[]`;
+
+exports[`POST /api/user/articles should not create an article of the user when the upload failed 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/user/articles",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the upload failed 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the upload failed 3`] = `
+[
+  [
+    {
+      "deserialize": null,
+      "input": {
+        "Body": {
+          "data": [],
+          "type": "Buffer",
+        },
+        "Bucket": "expressjs-demo",
+        "ContentType": "image/jpeg",
+        "Key": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      },
+      "middlewareStack": {},
+      "schema": [
+        9,
+        "com.amazonaws.s3",
+        "PutObject",
+        {
+          "http": [
+            "PUT",
+            "/{Key+}?x-id=PutObject",
+            200,
+          ],
+          "httpChecksum": "-",
+        },
+        null,
+        null,
+      ],
+      "serialize": null,
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the user is unauthenticated 1`] = `
+{
+  "code": "401-01",
+  "detail": "Access token not set or invalid, and the requested resource could not be returned.",
+  "instance": "/api/user/articles",
+  "status": 401,
+  "title": "Unauthorized",
+  "type": "https://problems-registry.smartbear.com/unauthorized",
+}
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the user is unauthenticated 2`] = `
+[
+  [
+    {
+      "body": "Unauthorized",
+      "exception": {
+        "code": "401-01",
+        "status": 401,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /api/user/articles should not create an article of the user when the user is unauthenticated 3`] = `[]`;

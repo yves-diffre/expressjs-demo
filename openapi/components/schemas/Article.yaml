@@ -1,0 +1,54 @@
+additionalProperties: false
+properties:
+  id:
+    format: uuid
+    type: string
+  author:
+    additionalProperties: false
+    properties:
+      id:
+        $ref: ./User.yaml#/properties/id
+      name:
+        $ref: ./User.yaml#/properties/name
+      slug:
+        $ref: ./User.yaml#/properties/slug
+    required:
+      - id
+      - name
+      - slug
+    type: object
+  dateModified:
+    format: date-time
+    type: string
+  datePublished:
+    format: date-time
+    type: string
+  description:
+    maxLength: 250
+    minLength: 1
+    type: string
+  image:
+    format: uri
+    type: string
+  name:
+    maxLength: 100
+    minLength: 1
+    type: string
+  slug:
+    maxLength: 100
+    minLength: 1
+    type: string
+  text:
+    maxLength: 5000
+    minLength: 1
+    type: string
+required:
+  - id
+  - author
+  - datePublished
+  - description
+  - image
+  - name
+  - slug
+  - text
+type: object

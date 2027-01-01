@@ -1,0 +1,77 @@
+openapi: 3.2.1
+info:
+  description: An Express.js demo.
+  title: Express.js demo
+  version: 0.0.0
+components:
+  securitySchemes:
+    accessToken:
+      $ref: ./components/securitySchemes/accessToken.yaml
+    csrfToken:
+      $ref: ./components/securitySchemes/csrfToken.yaml
+    refreshToken:
+      $ref: ./components/securitySchemes/refreshToken.yaml
+    session:
+      $ref: ./components/securitySchemes/session.yaml
+paths:
+  /:
+    $ref: ./paths/_.yaml
+  /api/articles:
+    $ref: ./paths/api_articles.yaml
+  /api/articles/{articleId}:
+    $ref: ./paths/api_articles_{articleId}.yaml
+  /api/auth/refresh:
+    $ref: ./paths/api_auth_refresh.yaml
+  /api/auth/sign-in:
+    $ref: ./paths/api_auth_sign-in.yaml
+  /api/auth/sign-out:
+    $ref: ./paths/api_auth_sign-out.yaml
+  /api/auth/sign-up:
+    $ref: ./paths/api_auth_sign-up.yaml
+  /api/contact:
+    $ref: ./paths/api_contact.yaml
+  /api/csrf-token:
+    $ref: ./paths/api_csrf-token.yaml
+  /api/health:
+    $ref: ./paths/api_health.yaml
+  /api/user:
+    $ref: ./paths/api_user.yaml
+  /api/user/articles:
+    $ref: ./paths/api_user_articles.yaml
+  /api/user/articles/{userArticleId}:
+    $ref: ./paths/api_user_articles_{userArticleId}.yaml
+  /articles:
+    $ref: ./paths/articles.yaml
+  /articles/{articleSlug}--{articleId}:
+    $ref: ./paths/articles_{articleSlug}--{articleId}.yaml
+  /auth/sign-in:
+    $ref: ./paths/auth_sign-in.yaml
+  /auth/sign-out:
+    $ref: ./paths/auth_sign-out.yaml
+  /auth/sign-up:
+    $ref: ./paths/auth_sign-up.yaml
+  /contact:
+    $ref: ./paths/contact.yaml
+  /contact/send-contact:
+    $ref: ./paths/contact_send-contact.yaml
+  /csrf-token:
+    $ref: ./paths/csrf-token.yaml
+  /user:
+    $ref: ./paths/user.yaml
+  /user/articles:
+    $ref: ./paths/user_articles.yaml
+  /user/articles/create:
+    $ref: ./paths/user_articles_create.yaml
+  /user/articles/{userArticleSlug}--{userArticleId}:
+    $ref: ./paths/user_articles_{userArticleSlug}--{userArticleId}.yaml
+  /user/articles/{userArticleSlug}--{userArticleId}/delete:
+    $ref: ./paths/user_articles_{userArticleSlug}--{userArticleId}_delete.yaml
+  /user/articles/{userArticleSlug}--{userArticleId}/update:
+    $ref: ./paths/user_articles_{userArticleSlug}--{userArticleId}_update.yaml
+servers:
+  - url: https://www.${APP_DOMAIN}
+tags:
+  - name: API
+    description: API endpoints
+  - name: UI
+    description: UI endpoints

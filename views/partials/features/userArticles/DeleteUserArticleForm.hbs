@@ -1,0 +1,7 @@
+{{#>components/Button
+  aria-label=(t "paths:user_articles_{userArticleSlug}--{userArticleId}_delete.post.label" userArticle=userArticle)
+  form=(concat "-" "deleteUserArticle" userArticle.id)
+  formaction=(t "paths:user_articles_{userArticleSlug}--{userArticleId}_delete.url" userArticleId=userArticle.id userArticleSlug=userArticle.slug)
+  formmethod="post"
+  type="submit"
+}}{{t "paths:user_articles_{userArticleSlug}--{userArticleId}_delete.post.name"}}{{/components/Button}}

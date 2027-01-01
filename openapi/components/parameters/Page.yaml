@@ -1,0 +1,4 @@
+name: page
+in: query
+schema:
+  $ref: ../schemas/Pagination.yaml#/properties/page

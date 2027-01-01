@@ -1,0 +1,61 @@
+get:
+  operationId: api.userArticles.getUserArticles
+  parameters:
+    - $ref: ../components/parameters/Page.yaml
+    - $ref: ../components/parameters/PageSize.yaml
+  responses:
+    200:
+      description: OK
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: ../components/schemas/Pagination.yaml
+              - additionalProperties: false
+                properties:
+                  items:
+                    items:
+                      $ref: ../components/schemas/UserArticle.yaml
+                    type: array
+                required:
+                  - items
+                type: object
+    401:
+      $ref: ../components/responses/401.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - accessToken: []
+  summary: Get the articles of the user.
+  tags:
+    - API
+post:
+  operationId: api.userArticles.createUserArticle
+  requestBody:
+    content:
+      multipart/form-data:
+        schema:
+          $ref: ../components/schemas/CreateUserArticleDto.yaml
+    required: true
+  responses:
+    201:
+      $ref: ../components/responses/201.yaml
+    400:
+      $ref: ../components/responses/400.yaml
+    401:
+      $ref: ../components/responses/401.yaml
+    413:
+      $ref: ../components/responses/413.yaml
+    415:
+      $ref: ../components/responses/415.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - accessToken: []
+  summary: Create an article of the user.
+  tags:
+    - API

@@ -1,0 +1,65 @@
+export const env = {
+  app: {
+    debug: process.env.APP_DEBUG === "true",
+    domain: String(process.env.APP_DOMAIN),
+    email: String(process.env.APP_EMAIL),
+    host: String(process.env.APP_HOST),
+    liveness: Number(process.env.APP_LIVENESS),
+    name: String(process.env.APP_NAME),
+    port: Number(process.env.APP_PORT),
+    url: String(process.env.APP_URL),
+    version: String(process.env.APP_VERSION),
+  },
+  aws: {
+    accessKeyId: String(process.env.AWS_APP_ACCESS_KEY_ID),
+    endpointUrl: String(process.env.AWS_ENDPOINT_URL),
+    region: String(process.env.AWS_REGION),
+    secretAccessKey: String(process.env.AWS_APP_SECRET_ACCESS_KEY),
+  },
+  otel: {
+    logsUrl: String(process.env.OTEL_LOGS_URL),
+    metricsUrl: String(process.env.OTEL_METRICS_URL),
+    tracesUrl: String(process.env.OTEL_TRACES_URL),
+  },
+  postgres: {
+    database: String(process.env.POSTGRES_DATABASE),
+    host: String(process.env.POSTGRES_HOST),
+    password: String(process.env.POSTGRES_APP_PASSWORD),
+    port: Number(process.env.POSTGRES_PORT),
+    user: String(process.env.POSTGRES_APP_USER),
+  },
+  redis: {
+    database: Number(process.env.REDIS_DATABASE),
+    host: String(process.env.REDIS_HOST),
+    password: String(process.env.REDIS_APP_PASSWORD),
+    port: Number(process.env.REDIS_PORT),
+    user: String(process.env.REDIS_APP_USER),
+  },
+  security: {
+    accessToken: {
+      expiresIn: Number(process.env.SECURITY_ACCESS_TOKEN_EXPIRES_IN),
+      secret: String(process.env.SECURITY_ACCESS_TOKEN_SECRET),
+    },
+    csrfToken: {
+      maxAge: Number(process.env.SECURITY_CSRF_TOKEN_MAX_AGE),
+      name: String(process.env.SECURITY_CSRF_TOKEN_NAME),
+      sameSite: process.env.SECURITY_CSRF_TOKEN_SAME_SITE === "true",
+      secret: String(process.env.SECURITY_CSRF_TOKEN_SECRET),
+      secure: process.env.SECURITY_CSRF_TOKEN_SECURE === "true",
+    },
+    refreshToken: {
+      maxAge: Number(process.env.SECURITY_REFRESH_TOKEN_MAX_AGE),
+      name: String(process.env.SECURITY_REFRESH_TOKEN_NAME),
+      sameSite: process.env.SECURITY_REFRESH_TOKEN_SAME_SITE === "true",
+      secret: String(process.env.SECURITY_REFRESH_TOKEN_SECRET),
+      secure: process.env.SECURITY_REFRESH_TOKEN_SECURE === "true",
+    },
+    session: {
+      maxAge: Number(process.env.SECURITY_SESSION_MAX_AGE),
+      name: String(process.env.SECURITY_SESSION_NAME),
+      sameSite: process.env.SECURITY_SESSION_SAME_SITE === "true",
+      secret: String(process.env.SECURITY_SESSION_SECRET),
+      secure: process.env.SECURITY_SESSION_SECURE === "true",
+    },
+  },
+};

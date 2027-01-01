@@ -1,0 +1,18 @@
+{{#>features/auth/PageLayout
+  meta=(t "paths:auth_sign-in.get.meta" returnObjects=true)
+  title=(t "paths:auth_sign-in.get.title")
+}}
+  {{#>features/auth/SignInForm}}{{/features/auth/SignInForm}}
+  {{#*inline "schema"}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "name": "{{meta.title}}",
+        "url": "{{baseURL}}{{url}}"
+      }
+    </script>
+  {{/inline}}
+{{/features/auth/PageLayout}}

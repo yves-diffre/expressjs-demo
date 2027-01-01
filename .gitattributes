@@ -1,0 +1,8 @@
+* text eol=lf
+*.ico binary
+*.jpg binary
+*.png binary
+*.xcf binary
+
+public/styles/blades@3.1.1.css linguist-vendored
+services/nginx/h5pb/** linguist-vendored

@@ -1,0 +1,63 @@
+exporters:
+  otlp_grpc:
+    endpoint: ${env:OTEL_HOST}:${env:OTEL_PORT_GRPC}
+    tls:
+      insecure: true
+processors:
+  resource:
+    attributes:
+      - key: service.name
+        action: upsert
+        value: ${env:PROXY_NAME}
+receivers:
+  file_log/access:
+    include:
+      - /var/log/nginx/access.log
+    operators:
+      - type: json_parser
+        parse_from: body
+        severity:
+          parse_from: attributes.severity
+        timestamp:
+          parse_from: attributes.timestamp
+          layout: "%Y-%m-%dT%H:%M:%S%z"
+      - type: move
+        from: attributes.body
+        to: body
+    start_at: end
+  file_log/error:
+    include:
+      - /var/log/nginx/error.log
+    operators:
+      - type: regex_parser
+        regex: '^(?P<timestamp>\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}) \[(?P<severity>\w+)\] (?P<pid>\d+)#(?P<tid>\d+): (?P<body>.*)'
+        severity:
+          parse_from: attributes.severity
+          mapping:
+            ERROR:
+              - error
+            FATAL:
+              - alert
+              - crit
+              - emerg
+            INFO:
+              - notice
+            WARN:
+              - warn
+        timestamp:
+          parse_from: attributes.timestamp
+          layout: "%Y/%m/%d %H:%M:%S"
+      - type: move
+        from: attributes.body
+        to: body
+    start_at: end
+service:
+  pipelines:
+    logs:
+      exporters:
+        - otlp_grpc
+      processors:
+        - resource
+      receivers:
+        - file_log/access
+        - file_log/error

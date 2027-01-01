@@ -1,0 +1,6 @@
+description: See Other
+headers:
+  Location:
+    schema:
+      format: uri
+      type: string

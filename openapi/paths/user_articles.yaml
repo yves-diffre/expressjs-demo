@@ -1,0 +1,23 @@
+get:
+  operationId: ui.userArticles.renderUserArticlesPage
+  parameters:
+    - $ref: ../components/parameters/Page.yaml
+    - $ref: ../components/parameters/PageSize.yaml
+  responses:
+    200:
+      description: OK
+      content:
+        text/html:
+          schema:
+            type: string
+    302:
+      $ref: ../components/responses/302.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - session: []
+  summary: Render the “your articles” page.
+  tags:
+    - UI

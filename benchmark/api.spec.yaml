@@ -1,0 +1,98 @@
+config:
+  apdex:
+    threshold: 100
+  defaults:
+    headers:
+      Accept: application/json
+  ensure:
+    thresholds:
+      - http.response_time.p95: 75
+      - http.response_time.p99: 100
+  http:
+    timeout: 30
+  plugins:
+    apdex: {}
+    ensure: {}
+    metrics-by-endpoint: {}
+  processor: ./benchmark/api.spec.mjs
+scenarios:
+  - name: API
+    flow:
+      - get:
+          url: /api/articles
+      - get:
+          url: /api/articles/6098d5f2-1cfc-444a-99a6-355b3c905a32
+      - post:
+          url: /api/auth/sign-in
+          capture:
+            - as: accessToken
+              json: $.accessToken
+          json:
+            email: test@example.com
+            password: P@ssw0rd
+      - get:
+          url: /api/csrf-token
+          capture:
+            - as: csrfToken
+              json: $.csrfToken
+      - post:
+          url: /api/auth/refresh
+          capture:
+            - as: accessToken
+              json: $.accessToken
+          headers:
+            X-CSRF-Token: "{{csrfToken}}"
+      - get:
+          url: /api/health
+      - get:
+          url: /api/user
+          headers:
+            Authorization: bearer {{accessToken}}
+      - get:
+          url: /api/user/articles
+          headers:
+            Authorization: bearer {{accessToken}}
+      - post:
+          url: /api/user/articles
+          capture:
+            - as: location
+              header: location
+          formData:
+            description: Lorem ipsum dolor.
+            image:
+              contentType: image/jpeg
+              fromFile: ../fixtures/poster.jpg
+            name: Benchmark (API-{{$uuid}})
+            status: Draft
+            text: Lorem ipsum dolor sit amet consectetur.
+          headers:
+            Authorization: bearer {{accessToken}}
+      - get:
+          url: "{{location}}"
+          headers:
+            Authorization: bearer {{accessToken}}
+      - patch:
+          url: "{{location}}"
+          formData:
+            description: Updated lorem ipsum dolor.
+            image:
+              contentType: image/jpeg
+              fromFile: ../fixtures/updated-poster.jpg
+            name: Updated benchmark (API-{{$uuid}})
+            status: Published
+            text: Updated lorem ipsum dolor sit amet consectetur.
+          headers:
+            Authorization: bearer {{accessToken}}
+      - delete:
+          url: "{{location}}"
+          headers:
+            Authorization: bearer {{accessToken}}
+      - get:
+          url: /api/csrf-token
+          capture:
+            - as: csrfToken
+              json: $.csrfToken
+      - post:
+          url: /api/auth/sign-out
+          headers:
+            X-CSRF-Token: "{{csrfToken}}"

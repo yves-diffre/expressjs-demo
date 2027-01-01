@@ -1,0 +1,68 @@
+{{#>features/articles/PageLayout
+  meta=(t "paths:articles.get.meta" context=(ternary search "search" "") returnObjects=true search=search)
+  title=(t "paths:articles.get.title" context=(ternary search "search" "") count=articles.totalItems search=search)
+}}
+  {{#>components/Grid
+    items=articles.items
+  }}
+    {{#>components/Card
+      description=item.description
+      image=(resolve item.image)
+      title=item.name
+    }}
+      {{#*inline "header"}}
+        {{#>features/articles/ArticleHeader
+          article=item
+        }}{{/features/articles/ArticleHeader}}
+      {{/inline}}
+      {{#*inline "nav"}}
+        <nav>
+          <ul
+            aria-label="{{t 'paths:articles_{articleSlug}--{articleId}.get.menu' article=item}}"
+          >
+            <li>
+              {{#>components/A
+                aria-label=(t "paths:articles_{articleSlug}--{articleId}.get.label" article=item)
+                href=(t "paths:articles_{articleSlug}--{articleId}.url" articleId=item.id articleSlug=item.slug)
+              }}{{t "paths:articles_{articleSlug}--{articleId}.get.name"}}{{/components/A}}
+            </li>
+          </ul>
+        </nav>
+      {{/inline}}
+    {{/components/Card}}
+  {{/components/Grid}}
+  {{#>components/Pagination
+    page=articles.page
+    pageSize=(ternary (equal articles.pageSize 10) 0 articles.pageSize)
+    totalPages=articles.totalPages
+  }}{{/components/Pagination}}
+  {{#*inline "schema"}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SearchResultsPage",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {{#each articles.items as |item|}}
+              {
+                "@type": "ListItem",
+                "item": {
+                  "@type": "ItemPage",
+                  "description": "{{t 'paths:articles_{articleSlug}--{articleId}.get.meta.description' article=item}}",
+                  "name": "{{t 'paths:articles_{articleSlug}--{articleId}.get.meta.title' article=item}}",
+                  "url": "{{t 'paths:articles_{articleSlug}--{articleId}.url' articleId=item.id articleSlug=item.slug}}"
+                }
+              }{{#unless @last}},{{/unless}}
+            {{/each}}
+          ],
+          "numberOfItems": {{articles.totalItems}}
+        },
+        "name": "{{meta.title}}",
+        "url": "{{baseURL}}{{url}}"
+      }
+    </script>
+  {{/inline}}
+{{/features/articles/PageLayout}}

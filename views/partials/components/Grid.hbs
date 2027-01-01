@@ -1,0 +1,11 @@
+<ol
+  class="Grid"
+>
+  {{#each items as |item|}}
+    <li>
+      {{>@partial-block
+        item=item
+      }}
+    </li>
+  {{/each}}
+</ol>

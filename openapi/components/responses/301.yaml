@@ -1,0 +1,6 @@
+description: Moved Permanently
+headers:
+  Location:
+    schema:
+      format: uri
+      type: string

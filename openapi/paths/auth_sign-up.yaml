@@ -1,0 +1,34 @@
+get:
+  operationId: ui.auth.renderSignUpPage
+  responses:
+    200:
+      description: OK
+      content:
+        text/html:
+          schema:
+            type: string
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Render the “sign up” page.
+  tags:
+    - UI
+post:
+  operationId: ui.auth.signUp
+  requestBody:
+    content:
+      application/x-www-form-urlencoded:
+        schema:
+          allOf:
+            - $ref: ../components/schemas/SignUpDto.yaml
+            - $ref: ../components/securitySchemes/csrfRequestBody.yaml
+    required: true
+  responses:
+    303:
+      $ref: ../components/responses/303.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Sign up the user.
+  tags:
+    - UI

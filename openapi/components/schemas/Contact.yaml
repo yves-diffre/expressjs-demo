@@ -1,0 +1,23 @@
+additionalProperties: false
+properties:
+  senderEmail:
+    format: email
+    type: string
+  senderName:
+    maxLength: 100
+    minLength: 1
+    type: string
+  subject:
+    maxLength: 100
+    minLength: 1
+    type: string
+  text:
+    maxLength: 5000
+    minLength: 1
+    type: string
+required:
+  - senderEmail
+  - senderName
+  - subject
+  - text
+type: object

@@ -1,0 +1,8 @@
+additionalProperties: false
+properties:
+  csrfToken:
+    minLength: 1
+    type: string
+required:
+  - csrfToken
+type: object

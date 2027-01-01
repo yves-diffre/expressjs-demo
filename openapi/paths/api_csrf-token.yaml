@@ -1,0 +1,15 @@
+get:
+  operationId: api.csrfToken.getCsrfToken
+  responses:
+    200:
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/CsrfToken.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Get the CSRF token.
+  tags:
+    - API

@@ -1,0 +1,8 @@
+additionalProperties: false
+properties:
+  accessToken:
+    minLength: 1
+    type: string
+required:
+  - accessToken
+type: object

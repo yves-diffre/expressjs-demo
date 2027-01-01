@@ -1,0 +1,16 @@
+{
+  "configurations": [
+    {
+      "name": "Attach to Node.js",
+      "localRoot": "${workspaceFolder}",
+      "port": 9229,
+      "remoteRoot": "/www",
+      "request": "attach",
+      "restart": true,
+      "skipFiles": ["<node_internals>/**"],
+      "sourceMaps": true,
+      "timeout": 30000,
+      "type": "node"
+    }
+  ]
+}

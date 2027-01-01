@@ -1,0 +1,24 @@
+get:
+  operationId: ui.articles.renderArticlePage
+  parameters:
+    - $ref: ../components/parameters/ArticleId.yaml
+    - $ref: ../components/parameters/ArticleSlug.yaml
+  responses:
+    200:
+      description: OK
+      content:
+        text/html:
+          schema:
+            type: string
+    301:
+      $ref: ../components/responses/301.yaml
+    404:
+      $ref: ../components/responses/404.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Render the “article” page.
+  tags:
+    - UI

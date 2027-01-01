@@ -1,0 +1,22 @@
+additionalProperties: false
+properties:
+  id:
+    format: uuid
+    type: string
+  email:
+    format: email
+    type: string
+  name:
+    maxLength: 100
+    minLength: 1
+    type: string
+  slug:
+    maxLength: 100
+    minLength: 1
+    type: string
+required:
+  - id
+  - email
+  - name
+  - slug
+type: object

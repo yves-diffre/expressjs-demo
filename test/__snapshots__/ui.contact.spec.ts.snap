@@ -1,0 +1,1132 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`GET /contact should render the “contact” page 1`] = `
+"<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact - Express.js demo</title>
+    <meta name="description" content="Send your contact here." />
+    <link rel="canonical" href="https://www.expressjs-demo.localhost/contact" />
+    <meta property="og:title" content="Contact - Express.js demo" />
+    <meta property="og:description" content="Send your contact here." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.expressjs-demo.localhost/contact" />
+    <link rel="stylesheet" href="/styles/blades@3.1.1.css" />
+    <link rel="stylesheet" href="/styles/reset@0.0.0.css" />
+    <link rel="stylesheet" href="/styles/main@0.0.0.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#01aaff" />
+  </head>
+  <body class="RootLayout">
+    <a class="Button" href="#content">Skip to content</a>
+    <header>
+      <div class="container">
+        <nav>
+          <ul>
+            <li>
+              <a class="Logo" href="/">Express.js demo</a>
+            </li>
+          </ul>
+          <form action="/articles" class="Search" method="get" role="search">
+            <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+            <input aria-label="Search" title="Search" type="submit" value="" />
+          </form>
+          <ul aria-label="Primary actions">
+            <li>
+              <a href="/articles"> Articles</a>
+            </li>
+            <li>
+              <a href="/auth/sign-in"> Sign in</a>
+            </li>
+            <li>
+              <a class="Button" href="/auth/sign-up"> Sign up</a>
+            </li>
+          </ul>
+        </nav>
+        <form action="/articles" class="Search" method="get" role="search">
+          <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+          <input aria-label="Search" title="Search" type="submit" value="" />
+        </form>
+      </div>
+    </header>
+    <main class="container PageLayout" id="content">
+      <header>
+        <h1>Contact</h1>
+      </header>
+      <form class="Form">
+        <p>Required fields are marked with an asterisk (<abbr title="required">*</abbr>)</p>
+        <input
+          name="X-CSRF-Token"
+          type="hidden"
+          value="0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        />
+        <fieldset>
+          <div class="FormGroup">
+            <label for="senderEmail-formControl">Email <abbr title="required">*</abbr></label>
+            <input
+              autocomplete="email"
+              autofocus=""
+              class="FormControl"
+              id="senderEmail-formControl"
+              name="senderEmail"
+              required=""
+              type="email"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="senderName-formControl">Name <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="senderName-formControl"
+              maxlength="100"
+              minlength="1"
+              name="senderName"
+              required=""
+              type="text"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="subject-formControl">Subject <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="subject-formControl"
+              maxlength="100"
+              minlength="1"
+              name="subject"
+              required=""
+              type="text"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="text-formControl">Text <abbr title="required">*</abbr></label>
+            <textarea
+              class="FormControl"
+              id="text-formControl"
+              maxlength="5000"
+              minlength="1"
+              name="text"
+              required=""
+              rows="10"
+            ></textarea>
+          </div>
+        </fieldset>
+        <footer>
+          <button formaction="/contact/send-contact" formmethod="post" type="submit">Send</button>
+        </footer>
+      </form>
+    </main>
+    <footer>
+      <nav>
+        <ul aria-label="Secondary actions">
+          <li>
+            <span>Copyright © 2025 · Express.js</span>
+          </li>
+          <li>
+            <a aria-current="page" href="/contact"> Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "copyrightHolder": "Express.js",
+        "copyrightYear": "2025",
+        "inLanguage": "en",
+        "name": "Express.js demo",
+        "url": "https://www.expressjs-demo.localhost"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "description": "Send your contact here.",
+        "inLanguage": "en",
+        "name": "Contact",
+        "url": "https://www.expressjs-demo.localhost/contact"
+      }
+    </script>
+  </body>
+</html>
+"
+`;
+
+exports[`GET /contact should render the “contact” page 2`] = `[]`;
+
+exports[`GET /contact should render the “contact” page 3`] = `[]`;
+
+exports[`POST /contact/send-contact should not send the contact when an unexpected error occurred 1`] = `
+"<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact - Express.js demo</title>
+    <meta name="description" content="Send your contact here." />
+    <link rel="canonical" href="https://www.expressjs-demo.localhost/contact" />
+    <meta property="og:title" content="Contact - Express.js demo" />
+    <meta property="og:description" content="Send your contact here." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.expressjs-demo.localhost/contact" />
+    <link rel="stylesheet" href="/styles/blades@3.1.1.css" />
+    <link rel="stylesheet" href="/styles/reset@0.0.0.css" />
+    <link rel="stylesheet" href="/styles/main@0.0.0.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#01aaff" />
+  </head>
+  <body class="RootLayout">
+    <a class="Button" href="#content">Skip to content</a>
+    <header>
+      <div class="container">
+        <nav>
+          <ul>
+            <li>
+              <a class="Logo" href="/">Express.js demo</a>
+            </li>
+          </ul>
+          <form action="/articles" class="Search" method="get" role="search">
+            <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+            <input aria-label="Search" title="Search" type="submit" value="" />
+          </form>
+          <ul aria-label="Primary actions">
+            <li>
+              <a href="/articles"> Articles</a>
+            </li>
+            <li>
+              <a href="/auth/sign-in"> Sign in</a>
+            </li>
+            <li>
+              <a class="Button" href="/auth/sign-up"> Sign up</a>
+            </li>
+          </ul>
+        </nav>
+        <form action="/articles" class="Search" method="get" role="search">
+          <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+          <input aria-label="Search" title="Search" type="submit" value="" />
+        </form>
+      </div>
+    </header>
+    <div class="container">
+      <div class="Alert" data-type="ERROR" role="alert">Sorry, an unexpected error occurred. Please try again.</div>
+    </div>
+    <main class="container PageLayout" id="content">
+      <header>
+        <h1>Contact</h1>
+      </header>
+      <form class="Form">
+        <p>Required fields are marked with an asterisk (<abbr title="required">*</abbr>)</p>
+        <input
+          name="X-CSRF-Token"
+          type="hidden"
+          value="0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        />
+        <fieldset>
+          <div class="FormGroup">
+            <label for="senderEmail-formControl">Email <abbr title="required">*</abbr></label>
+            <input
+              autocomplete="email"
+              autofocus=""
+              class="FormControl"
+              id="senderEmail-formControl"
+              name="senderEmail"
+              required=""
+              type="email"
+              value="test@example.com"
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="senderName-formControl">Name <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="senderName-formControl"
+              maxlength="100"
+              minlength="1"
+              name="senderName"
+              required=""
+              type="text"
+              value="Test"
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="subject-formControl">Subject <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="subject-formControl"
+              maxlength="100"
+              minlength="1"
+              name="subject"
+              required=""
+              type="text"
+              value="Lorem ipsum dolor."
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="text-formControl">Text <abbr title="required">*</abbr></label>
+            <textarea
+              class="FormControl"
+              id="text-formControl"
+              maxlength="5000"
+              minlength="1"
+              name="text"
+              required=""
+              rows="10"
+            >
+Lorem ipsum dolor sit amet consectetur.</textarea>
+          </div>
+        </fieldset>
+        <footer>
+          <button formaction="/contact/send-contact" formmethod="post" type="submit">Send</button>
+        </footer>
+      </form>
+    </main>
+    <footer>
+      <nav>
+        <ul aria-label="Secondary actions">
+          <li>
+            <span>Copyright © 2025 · Express.js</span>
+          </li>
+          <li>
+            <a aria-current="page" href="/contact"> Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "copyrightHolder": "Express.js",
+        "copyrightYear": "2025",
+        "inLanguage": "en",
+        "name": "Express.js demo",
+        "url": "https://www.expressjs-demo.localhost"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "description": "Send your contact here.",
+        "inLanguage": "en",
+        "name": "Contact",
+        "url": "https://www.expressjs-demo.localhost/contact"
+      }
+    </script>
+  </body>
+</html>
+"
+`;
+
+exports[`POST /contact/send-contact should not send the contact when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`POST /contact/send-contact should not send the contact when an unexpected error occurred 3`] = `
+[
+  [
+    {
+      "from": "Contact <no-reply@expressjs-demo.localhost>",
+      "replyTo": "Test <test@example.com>",
+      "subject": "Lorem ipsum dolor.",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+      "to": "no-reply@expressjs-demo.localhost",
+    },
+  ],
+]
+`;
+
+exports[`POST /contact/send-contact should not send the contact when the CSRF token is invalid 1`] = `
+"<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact - Express.js demo</title>
+    <meta name="description" content="Send your contact here." />
+    <link rel="canonical" href="https://www.expressjs-demo.localhost/contact" />
+    <meta property="og:title" content="Contact - Express.js demo" />
+    <meta property="og:description" content="Send your contact here." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.expressjs-demo.localhost/contact" />
+    <link rel="stylesheet" href="/styles/blades@3.1.1.css" />
+    <link rel="stylesheet" href="/styles/reset@0.0.0.css" />
+    <link rel="stylesheet" href="/styles/main@0.0.0.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#01aaff" />
+  </head>
+  <body class="RootLayout">
+    <a class="Button" href="#content">Skip to content</a>
+    <header>
+      <div class="container">
+        <nav>
+          <ul>
+            <li>
+              <a class="Logo" href="/">Express.js demo</a>
+            </li>
+          </ul>
+          <form action="/articles" class="Search" method="get" role="search">
+            <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+            <input aria-label="Search" title="Search" type="submit" value="" />
+          </form>
+          <ul aria-label="Primary actions">
+            <li>
+              <a href="/articles"> Articles</a>
+            </li>
+            <li>
+              <a href="/auth/sign-in"> Sign in</a>
+            </li>
+            <li>
+              <a class="Button" href="/auth/sign-up"> Sign up</a>
+            </li>
+          </ul>
+        </nav>
+        <form action="/articles" class="Search" method="get" role="search">
+          <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+          <input aria-label="Search" title="Search" type="submit" value="" />
+        </form>
+      </div>
+    </header>
+    <div class="container">
+      <div class="Alert" data-type="WARN" role="alert">Your session has expired. Please try again.</div>
+    </div>
+    <main class="container PageLayout" id="content">
+      <header>
+        <h1>Contact</h1>
+      </header>
+      <form class="Form">
+        <p>Required fields are marked with an asterisk (<abbr title="required">*</abbr>)</p>
+        <input
+          name="X-CSRF-Token"
+          type="hidden"
+          value="0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        />
+        <fieldset>
+          <div class="FormGroup">
+            <label for="senderEmail-formControl">Email <abbr title="required">*</abbr></label>
+            <input
+              autocomplete="email"
+              autofocus=""
+              class="FormControl"
+              id="senderEmail-formControl"
+              name="senderEmail"
+              required=""
+              type="email"
+              value="test@example.com"
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="senderName-formControl">Name <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="senderName-formControl"
+              maxlength="100"
+              minlength="1"
+              name="senderName"
+              required=""
+              type="text"
+              value="Test"
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="subject-formControl">Subject <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="subject-formControl"
+              maxlength="100"
+              minlength="1"
+              name="subject"
+              required=""
+              type="text"
+              value="Lorem ipsum dolor."
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="text-formControl">Text <abbr title="required">*</abbr></label>
+            <textarea
+              class="FormControl"
+              id="text-formControl"
+              maxlength="5000"
+              minlength="1"
+              name="text"
+              required=""
+              rows="10"
+            >
+Lorem ipsum dolor sit amet consectetur.</textarea>
+          </div>
+        </fieldset>
+        <footer>
+          <button formaction="/contact/send-contact" formmethod="post" type="submit">Send</button>
+        </footer>
+      </form>
+    </main>
+    <footer>
+      <nav>
+        <ul aria-label="Secondary actions">
+          <li>
+            <span>Copyright © 2025 · Express.js</span>
+          </li>
+          <li>
+            <a aria-current="page" href="/contact"> Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "copyrightHolder": "Express.js",
+        "copyrightYear": "2025",
+        "inLanguage": "en",
+        "name": "Express.js demo",
+        "url": "https://www.expressjs-demo.localhost"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "description": "Send your contact here.",
+        "inLanguage": "en",
+        "name": "Contact",
+        "url": "https://www.expressjs-demo.localhost/contact"
+      }
+    </script>
+  </body>
+</html>
+"
+`;
+
+exports[`POST /contact/send-contact should not send the contact when the CSRF token is invalid 2`] = `
+[
+  [
+    {
+      "body": "Forbidden",
+      "exception": {
+        "code": "403-01",
+        "status": 403,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /contact/send-contact should not send the contact when the CSRF token is invalid 3`] = `[]`;
+
+exports[`POST /contact/send-contact should not send the contact when the body is empty 1`] = `
+"<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact - Express.js demo</title>
+    <meta name="description" content="Send your contact here." />
+    <link rel="canonical" href="https://www.expressjs-demo.localhost/contact" />
+    <meta property="og:title" content="Contact - Express.js demo" />
+    <meta property="og:description" content="Send your contact here." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.expressjs-demo.localhost/contact" />
+    <link rel="stylesheet" href="/styles/blades@3.1.1.css" />
+    <link rel="stylesheet" href="/styles/reset@0.0.0.css" />
+    <link rel="stylesheet" href="/styles/main@0.0.0.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#01aaff" />
+  </head>
+  <body class="RootLayout">
+    <a class="Button" href="#content">Skip to content</a>
+    <header>
+      <div class="container">
+        <nav>
+          <ul>
+            <li>
+              <a class="Logo" href="/">Express.js demo</a>
+            </li>
+          </ul>
+          <form action="/articles" class="Search" method="get" role="search">
+            <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+            <input aria-label="Search" title="Search" type="submit" value="" />
+          </form>
+          <ul aria-label="Primary actions">
+            <li>
+              <a href="/articles"> Articles</a>
+            </li>
+            <li>
+              <a href="/auth/sign-in"> Sign in</a>
+            </li>
+            <li>
+              <a class="Button" href="/auth/sign-up"> Sign up</a>
+            </li>
+          </ul>
+        </nav>
+        <form action="/articles" class="Search" method="get" role="search">
+          <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+          <input aria-label="Search" title="Search" type="submit" value="" />
+        </form>
+      </div>
+    </header>
+    <div class="container">
+      <div class="Alert" data-type="WARN" role="alert">Your session has expired. Please try again.</div>
+    </div>
+    <main class="container PageLayout" id="content">
+      <header>
+        <h1>Contact</h1>
+      </header>
+      <form class="Form">
+        <p>Required fields are marked with an asterisk (<abbr title="required">*</abbr>)</p>
+        <input
+          name="X-CSRF-Token"
+          type="hidden"
+          value="0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        />
+        <fieldset>
+          <div class="FormGroup">
+            <label for="senderEmail-formControl">Email <abbr title="required">*</abbr></label>
+            <input
+              autocomplete="email"
+              autofocus=""
+              class="FormControl"
+              id="senderEmail-formControl"
+              name="senderEmail"
+              required=""
+              type="email"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="senderName-formControl">Name <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="senderName-formControl"
+              maxlength="100"
+              minlength="1"
+              name="senderName"
+              required=""
+              type="text"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="subject-formControl">Subject <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="subject-formControl"
+              maxlength="100"
+              minlength="1"
+              name="subject"
+              required=""
+              type="text"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="text-formControl">Text <abbr title="required">*</abbr></label>
+            <textarea
+              class="FormControl"
+              id="text-formControl"
+              maxlength="5000"
+              minlength="1"
+              name="text"
+              required=""
+              rows="10"
+            ></textarea>
+          </div>
+        </fieldset>
+        <footer>
+          <button formaction="/contact/send-contact" formmethod="post" type="submit">Send</button>
+        </footer>
+      </form>
+    </main>
+    <footer>
+      <nav>
+        <ul aria-label="Secondary actions">
+          <li>
+            <span>Copyright © 2025 · Express.js</span>
+          </li>
+          <li>
+            <a aria-current="page" href="/contact"> Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "copyrightHolder": "Express.js",
+        "copyrightYear": "2025",
+        "inLanguage": "en",
+        "name": "Express.js demo",
+        "url": "https://www.expressjs-demo.localhost"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "description": "Send your contact here.",
+        "inLanguage": "en",
+        "name": "Contact",
+        "url": "https://www.expressjs-demo.localhost/contact"
+      }
+    </script>
+  </body>
+</html>
+"
+`;
+
+exports[`POST /contact/send-contact should not send the contact when the body is empty 2`] = `
+[
+  [
+    {
+      "body": "Forbidden",
+      "exception": {
+        "code": "403-01",
+        "status": 403,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /contact/send-contact should not send the contact when the body is empty 3`] = `[]`;
+
+exports[`POST /contact/send-contact should not send the contact when the body is invalid 1`] = `
+"<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact - Express.js demo</title>
+    <meta name="description" content="Send your contact here." />
+    <link rel="canonical" href="https://www.expressjs-demo.localhost/contact" />
+    <meta property="og:title" content="Contact - Express.js demo" />
+    <meta property="og:description" content="Send your contact here." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.expressjs-demo.localhost/contact" />
+    <link rel="stylesheet" href="/styles/blades@3.1.1.css" />
+    <link rel="stylesheet" href="/styles/reset@0.0.0.css" />
+    <link rel="stylesheet" href="/styles/main@0.0.0.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#01aaff" />
+  </head>
+  <body class="RootLayout">
+    <a class="Button" href="#content">Skip to content</a>
+    <header>
+      <div class="container">
+        <nav>
+          <ul>
+            <li>
+              <a class="Logo" href="/">Express.js demo</a>
+            </li>
+          </ul>
+          <form action="/articles" class="Search" method="get" role="search">
+            <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+            <input aria-label="Search" title="Search" type="submit" value="" />
+          </form>
+          <ul aria-label="Primary actions">
+            <li>
+              <a href="/articles"> Articles</a>
+            </li>
+            <li>
+              <a href="/auth/sign-in"> Sign in</a>
+            </li>
+            <li>
+              <a class="Button" href="/auth/sign-up"> Sign up</a>
+            </li>
+          </ul>
+        </nav>
+        <form action="/articles" class="Search" method="get" role="search">
+          <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+          <input aria-label="Search" title="Search" type="submit" value="" />
+        </form>
+      </div>
+    </header>
+    <div class="container">
+      <div class="Alert" data-type="WARN" role="alert">Please correct the following errors and try again.</div>
+    </div>
+    <main class="container PageLayout" id="content">
+      <header>
+        <h1>Contact</h1>
+      </header>
+      <form class="Form">
+        <p>Required fields are marked with an asterisk (<abbr title="required">*</abbr>)</p>
+        <input
+          name="X-CSRF-Token"
+          type="hidden"
+          value="0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        />
+        <fieldset>
+          <div class="FormGroup">
+            <label for="senderEmail-formControl">Email <abbr title="required">*</abbr></label>
+            <input
+              aria-errormessage="senderEmail-formError"
+              aria-invalid="true"
+              autocomplete="email"
+              autofocus=""
+              class="FormControl"
+              id="senderEmail-formControl"
+              name="senderEmail"
+              required=""
+              type="email"
+              value=""
+            />
+
+            <small id="senderEmail-formError" role="alert">Email must be a valid email address.</small>
+          </div>
+          <div class="FormGroup">
+            <label for="senderName-formControl">Name <abbr title="required">*</abbr></label>
+            <input
+              aria-errormessage="senderName-formError"
+              aria-invalid="true"
+              class="FormControl"
+              id="senderName-formControl"
+              maxlength="100"
+              minlength="1"
+              name="senderName"
+              required=""
+              type="text"
+              value=""
+            />
+
+            <small id="senderName-formError" role="alert">Name must be 100 characters or fewer.</small>
+          </div>
+          <div class="FormGroup">
+            <label for="subject-formControl">Subject <abbr title="required">*</abbr></label>
+            <input
+              aria-errormessage="subject-formError"
+              aria-invalid="true"
+              class="FormControl"
+              id="subject-formControl"
+              maxlength="100"
+              minlength="1"
+              name="subject"
+              required=""
+              type="text"
+              value=""
+            />
+
+            <small id="subject-formError" role="alert">Subject must be 100 characters or fewer.</small>
+          </div>
+          <div class="FormGroup">
+            <label for="text-formControl">Text <abbr title="required">*</abbr></label>
+            <textarea
+              aria-errormessage="text-formError"
+              aria-invalid="true"
+              class="FormControl"
+              id="text-formControl"
+              maxlength="5000"
+              minlength="1"
+              name="text"
+              required=""
+              rows="10"
+            ></textarea>
+
+            <small id="text-formError" role="alert">Text must be 5,000 characters or fewer.</small>
+          </div>
+        </fieldset>
+        <footer>
+          <button formaction="/contact/send-contact" formmethod="post" type="submit">Send</button>
+        </footer>
+      </form>
+    </main>
+    <footer>
+      <nav>
+        <ul aria-label="Secondary actions">
+          <li>
+            <span>Copyright © 2025 · Express.js</span>
+          </li>
+          <li>
+            <a aria-current="page" href="/contact"> Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "copyrightHolder": "Express.js",
+        "copyrightYear": "2025",
+        "inLanguage": "en",
+        "name": "Express.js demo",
+        "url": "https://www.expressjs-demo.localhost"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "description": "Send your contact here.",
+        "inLanguage": "en",
+        "name": "Contact",
+        "url": "https://www.expressjs-demo.localhost/contact"
+      }
+    </script>
+  </body>
+</html>
+"
+`;
+
+exports[`POST /contact/send-contact should not send the contact when the body is invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must match format "email"",
+            "pointer": "#/senderEmail",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/senderName",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/subject",
+          },
+          {
+            "detail": "must NOT be shorter than 1 character",
+            "pointer": "#/text",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`POST /contact/send-contact should not send the contact when the body is invalid 3`] = `[]`;
+
+exports[`POST /contact/send-contact should send the contact 1`] = `
+"<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact - Express.js demo</title>
+    <meta name="description" content="Send your contact here." />
+    <link rel="canonical" href="https://www.expressjs-demo.localhost/contact" />
+    <meta property="og:title" content="Contact - Express.js demo" />
+    <meta property="og:description" content="Send your contact here." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.expressjs-demo.localhost/contact" />
+    <link rel="stylesheet" href="/styles/blades@3.1.1.css" />
+    <link rel="stylesheet" href="/styles/reset@0.0.0.css" />
+    <link rel="stylesheet" href="/styles/main@0.0.0.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#01aaff" />
+  </head>
+  <body class="RootLayout">
+    <a class="Button" href="#content">Skip to content</a>
+    <header>
+      <div class="container">
+        <nav>
+          <ul>
+            <li>
+              <a class="Logo" href="/">Express.js demo</a>
+            </li>
+          </ul>
+          <form action="/articles" class="Search" method="get" role="search">
+            <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+            <input aria-label="Search" title="Search" type="submit" value="" />
+          </form>
+          <ul aria-label="Primary actions">
+            <li>
+              <a href="/articles"> Articles</a>
+            </li>
+            <li>
+              <a href="/auth/sign-in"> Sign in</a>
+            </li>
+            <li>
+              <a class="Button" href="/auth/sign-up"> Sign up</a>
+            </li>
+          </ul>
+        </nav>
+        <form action="/articles" class="Search" method="get" role="search">
+          <input aria-label="Search" name="search" placeholder="Search…" spellcheck="false" type="search" value="" />
+          <input aria-label="Search" title="Search" type="submit" value="" />
+        </form>
+      </div>
+    </header>
+    <div class="container">
+      <div class="Alert" data-type="SUCCESS" role="alert">Your contact has been sent successfully.</div>
+    </div>
+    <main class="container PageLayout" id="content">
+      <header>
+        <h1>Contact</h1>
+      </header>
+      <form class="Form">
+        <p>Required fields are marked with an asterisk (<abbr title="required">*</abbr>)</p>
+        <input
+          name="X-CSRF-Token"
+          type="hidden"
+          value="0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        />
+        <fieldset>
+          <div class="FormGroup">
+            <label for="senderEmail-formControl">Email <abbr title="required">*</abbr></label>
+            <input
+              autocomplete="email"
+              autofocus=""
+              class="FormControl"
+              id="senderEmail-formControl"
+              name="senderEmail"
+              required=""
+              type="email"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="senderName-formControl">Name <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="senderName-formControl"
+              maxlength="100"
+              minlength="1"
+              name="senderName"
+              required=""
+              type="text"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="subject-formControl">Subject <abbr title="required">*</abbr></label>
+            <input
+              class="FormControl"
+              id="subject-formControl"
+              maxlength="100"
+              minlength="1"
+              name="subject"
+              required=""
+              type="text"
+              value=""
+            />
+          </div>
+          <div class="FormGroup">
+            <label for="text-formControl">Text <abbr title="required">*</abbr></label>
+            <textarea
+              class="FormControl"
+              id="text-formControl"
+              maxlength="5000"
+              minlength="1"
+              name="text"
+              required=""
+              rows="10"
+            ></textarea>
+          </div>
+        </fieldset>
+        <footer>
+          <button formaction="/contact/send-contact" formmethod="post" type="submit">Send</button>
+        </footer>
+      </form>
+    </main>
+    <footer>
+      <nav>
+        <ul aria-label="Secondary actions">
+          <li>
+            <span>Copyright © 2025 · Express.js</span>
+          </li>
+          <li>
+            <a aria-current="page" href="/contact"> Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "copyrightHolder": "Express.js",
+        "copyrightYear": "2025",
+        "inLanguage": "en",
+        "name": "Express.js demo",
+        "url": "https://www.expressjs-demo.localhost"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "description": "Send your contact here.",
+        "inLanguage": "en",
+        "name": "Contact",
+        "url": "https://www.expressjs-demo.localhost/contact"
+      }
+    </script>
+  </body>
+</html>
+"
+`;
+
+exports[`POST /contact/send-contact should send the contact 2`] = `[]`;
+
+exports[`POST /contact/send-contact should send the contact 3`] = `
+[
+  [
+    {
+      "from": "Contact <no-reply@expressjs-demo.localhost>",
+      "replyTo": "Test <test@example.com>",
+      "subject": "Lorem ipsum dolor.",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+      "to": "no-reply@expressjs-demo.localhost",
+    },
+  ],
+]
+`;

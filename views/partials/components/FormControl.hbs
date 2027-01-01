@@ -1,0 +1,35 @@
+{{#if (equal type "textarea")}}
+  <textarea
+    {{#if invalid}}
+      aria-errormessage="{{aria-errormessage}}"
+      aria-invalid="true"
+    {{/if}}
+    {{#if autofocus}}autofocus{{/if}}
+    class="FormControl"
+    id="{{id}}"
+    {{#if schema.maxLength}}maxlength="{{schema.maxLength}}"{{/if}}
+    {{#if schema.minLength}}minlength="{{schema.minLength}}"{{/if}}
+    name="{{name}}"
+    {{#if required}}required{{/if}}
+    {{#if rows}}rows="{{rows}}"{{/if}}
+  >{{normalize (coalesce value defaultValue)}}</textarea>
+{{else}}
+  <input
+    {{#if schema.x-contentTypes}}accept="{{join ',' schema.x-contentTypes}}"{{/if}}
+    {{#if invalid}}
+      aria-errormessage="{{aria-errormessage}}"
+      aria-invalid="true"
+    {{/if}}
+    {{#if autocomplete}}autocomplete="{{autocomplete}}"{{/if}}
+    {{#if autofocus}}autofocus{{/if}}
+    class="FormControl"
+    id="{{id}}"
+    {{#if schema.maxLength}}maxlength="{{schema.maxLength}}"{{/if}}
+    {{#if schema.minLength}}minlength="{{schema.minLength}}"{{/if}}
+    name="{{name}}"
+    {{#if schema.pattern}}pattern="{{schema.pattern}}"{{/if}}
+    {{#if required}}required{{/if}}
+    type="{{type}}"
+    {{#unless (equal type "file")}}value="{{normalize (coalesce value defaultValue)}}"{{/unless}}
+  />
+{{/if}}

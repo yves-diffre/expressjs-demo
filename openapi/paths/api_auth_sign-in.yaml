@@ -1,0 +1,27 @@
+post:
+  operationId: api.auth.signIn
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/SignInDto.yaml
+    required: true
+  responses:
+    200:
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/AuthToken.yaml
+    400:
+      $ref: ../components/responses/400.yaml
+    401:
+      $ref: ../components/responses/401.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Sign in the user.
+  tags:
+    - API

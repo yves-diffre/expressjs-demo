@@ -1,0 +1,50 @@
+.Button,
+details.dropdown > summary:not([role]).Button {
+  --pico-background-color: var(--pico-primary-background);
+  --pico-border-color: var(--pico-primary-border);
+  --pico-box-shadow: var(--pico-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
+  --pico-color: var(--pico-primary-inverse);
+  background-color: var(--pico-background-color);
+  border: var(--pico-border-width) solid var(--pico-border-color);
+  border-radius: var(--pico-border-radius);
+  box-shadow: var(--pico-box-shadow);
+  color: var(--pico-color);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: var(--pico-font-weight);
+  height: calc(1rem * var(--pico-line-height) + var(--pico-nav-link-spacing-vertical) * 3);
+  line-height: var(--pico-line-height);
+  margin: inherit;
+  outline: none;
+  padding: var(--pico-form-element-spacing-vertical) var(--pico-form-element-spacing-horizontal);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--pico-transition),
+    border-color var(--pico-transition),
+    box-shadow var(--pico-transition),
+    color var(--pico-transition);
+  user-select: none;
+
+  &::after {
+    filter: brightness(0) invert(1);
+  }
+
+  &[aria-current]:not([aria-current="false"]),
+  &:active,
+  &:focus,
+  &:hover {
+    --pico-background-color: var(--pico-primary-hover-background);
+    --pico-border-color: var(--pico-primary-hover-border);
+    --pico-box-shadow: var(--pico-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
+    --pico-color: var(--pico-primary-inverse);
+  }
+
+  &:focus {
+    --pico-box-shadow:
+      var(--pico-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)),
+      0 0 0 var(--pico-outline-width) var(--pico-primary-focus);
+    --pico-outline-width: 0.125rem;
+  }
+}

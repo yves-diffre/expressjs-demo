@@ -1,0 +1,17 @@
+post:
+  operationId: ui.auth.signOut
+  requestBody:
+    content:
+      application/x-www-form-urlencoded:
+        schema:
+          $ref: ../components/securitySchemes/csrfRequestBody.yaml
+    required: true
+  responses:
+    303:
+      $ref: ../components/responses/303.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Sign out the user.
+  tags:
+    - UI

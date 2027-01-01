@@ -1,0 +1,76 @@
+delete:
+  operationId: api.userArticles.deleteUserArticle
+  parameters:
+    - $ref: ../components/parameters/UserArticleId.yaml
+  responses:
+    204:
+      $ref: ../components/responses/204.yaml
+    401:
+      $ref: ../components/responses/401.yaml
+    404:
+      $ref: ../components/responses/404.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - accessToken: []
+  summary: Delete the article of the user.
+  tags:
+    - API
+get:
+  operationId: api.userArticles.getUserArticle
+  parameters:
+    - $ref: ../components/parameters/UserArticleId.yaml
+  responses:
+    200:
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/UserArticle.yaml
+    401:
+      $ref: ../components/responses/401.yaml
+    404:
+      $ref: ../components/responses/404.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - accessToken: []
+  summary: Get the article of the user.
+  tags:
+    - API
+patch:
+  operationId: api.userArticles.updateUserArticle
+  parameters:
+    - $ref: ../components/parameters/UserArticleId.yaml
+  requestBody:
+    content:
+      multipart/form-data:
+        schema:
+          $ref: ../components/schemas/UpdateUserArticleDto.yaml
+    required: true
+  responses:
+    204:
+      $ref: ../components/responses/204.yaml
+    400:
+      $ref: ../components/responses/400.yaml
+    401:
+      $ref: ../components/responses/401.yaml
+    404:
+      $ref: ../components/responses/404.yaml
+    413:
+      $ref: ../components/responses/413.yaml
+    415:
+      $ref: ../components/responses/415.yaml
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security:
+    - accessToken: []
+  summary: Update the article of the user.
+  tags:
+    - API

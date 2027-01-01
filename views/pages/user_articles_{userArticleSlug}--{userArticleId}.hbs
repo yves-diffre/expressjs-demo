@@ -1,0 +1,43 @@
+{{#>features/userArticles/PageLayout
+  meta=(t "paths:user_articles_{userArticleSlug}--{userArticleId}.get.meta" userArticle=userArticle returnObjects=true)
+  title=(t "paths:user_articles_{userArticleSlug}--{userArticleId}.get.title" userArticle=userArticle)
+}}
+  {{#>features/userArticles/UpdateUserArticleForm
+    userArticle=userArticle
+  }}{{/features/userArticles/UpdateUserArticleForm}}
+  {{#*inline "schema"}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemPage",
+        "description": "{{meta.description}}",
+        "inLanguage": "{{t 'app:inLanguage'}}",
+        "mainEntity": {
+          "@type": "Article",
+          "author": "{{user.name}}",
+          "creativeWorkStatus": "{{userArticle.status}}",
+          "dateCreated": "{{toISOString userArticle.dateCreated}}",
+          {{#if userArticle.datePublished}}
+            {{#if userArticle.dateModified}}
+              {{#unless (equal (getTime userArticle.dateModified) (getTime userArticle.datePublished))}}
+                "dateModified": "{{toISOString userArticle.dateModified}}",
+              {{/unless}}
+            {{/if}}
+            "datePublished": "{{toISOString userArticle.datePublished}}",
+          {{else}}
+            {{#if userArticle.dateModified}}
+              "dateModified": "{{toISOString userArticle.dateModified}}",
+            {{/if}}
+          {{/if}}
+          "description": "{{userArticle.description}}",
+          "identifier": "{{userArticle.id}}",
+          "image": "{{userArticle.image}}",
+          "name": "{{userArticle.name}}",
+          "text": "{{userArticle.text}}"
+        },
+        "name": "{{meta.title}}",
+        "url": "{{baseURL}}{{url}}"
+      }
+    </script>
+  {{/inline}}
+{{/features/userArticles/PageLayout}}

@@ -1,0 +1,9 @@
+.FormGroup {
+  > :not(:last-child) {
+    margin-bottom: calc(var(--pico-spacing) * 0.5);
+  }
+
+  > small {
+    margin-top: 0;
+  }
+}

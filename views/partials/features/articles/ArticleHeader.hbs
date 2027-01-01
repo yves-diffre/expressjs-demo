@@ -1,0 +1,9 @@
+<ul>
+  <li>{{t "schemas:Article.author.text" article=article}}</li>
+  <li>{{{t "schemas:Article.datePublished.text" article=article}}}</li>
+  {{#if article.dateModified}}
+    {{#unless (equal (getTime article.dateModified) (getTime article.datePublished))}}
+      <li>{{{t "schemas:Article.dateModified.text" article=article}}}</li>
+    {{/unless}}
+  {{/if}}
+</ul>

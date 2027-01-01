@@ -1,0 +1,36 @@
+additionalProperties: false
+properties:
+  id:
+    $ref: ./Article.yaml#/properties/id
+  dateCreated:
+    format: date-time
+    type: string
+  dateModified:
+    $ref: ./Article.yaml#/properties/dateModified
+  datePublished:
+    $ref: ./Article.yaml#/properties/datePublished
+  description:
+    $ref: ./Article.yaml#/properties/description
+  image:
+    $ref: ./Article.yaml#/properties/image
+  name:
+    $ref: ./Article.yaml#/properties/name
+  slug:
+    $ref: ./Article.yaml#/properties/slug
+  status:
+    enum:
+      - Draft
+      - Published
+    type: string
+  text:
+    $ref: ./Article.yaml#/properties/text
+required:
+  - id
+  - dateCreated
+  - description
+  - image
+  - name
+  - slug
+  - status
+  - text
+type: object

@@ -1,0 +1,8 @@
+description: Unsupported Media Type
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml
+  text/html:
+    schema:
+      type: string

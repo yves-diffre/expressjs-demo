@@ -1,0 +1,125 @@
+map $http_accept $error_accept {
+  ~*text/html html;
+  default json;
+}
+
+geo $limit_addresses {
+  172.18.0.1 1;
+  default 0;
+}
+map $limit_addresses $limit_address {
+  0 $binary_remote_addr;
+  1 "";
+}
+limit_conn conn 20;
+limit_conn_status 429;
+limit_conn_zone $limit_address zone=conn:10m;
+limit_req_status 429;
+limit_req_zone $limit_address zone=general:10m rate=10r/s;
+limit_req_zone $limit_address zone=restricted:10m rate=1r/s;
+limit_req_zone $limit_address zone=unrestricted:10m rate=50r/s;
+
+proxy_cache_path /var/cache/nginx/s3
+  keys_zone=s3_cache:10m
+  inactive=1d
+  levels=1:2
+  max_size=1g
+  use_temp_path=off;
+
+upstream app_upstream {
+  least_conn;
+  server ${APP_HOST}:${APP_PORT};
+}
+
+upstream s3_upstream {
+  least_conn;
+  server ${AWS_ENDPOINT_HOST}:${AWS_ENDPOINT_PORT};
+}
+
+server {
+  listen [::]:80;
+  listen 80;
+
+  server_name ${APP_DOMAIN} www.${APP_DOMAIN};
+
+  return 301 https://www.${APP_DOMAIN}$request_uri;
+}
+
+server {
+  listen [::]:443 ssl;
+  listen 443 ssl;
+  http2 on;
+
+  include h5bp/tls/ssl_engine.conf;
+  include h5bp/tls/certificate_files.conf;
+  include h5bp/tls/policy_balanced.conf;
+
+  server_name ${APP_DOMAIN};
+
+  return 301 https://www.${APP_DOMAIN}$request_uri;
+}
+
+server {
+  listen [::]:443 ssl;
+  listen 443 ssl;
+  http2 on;
+
+  set $app_host ${APP_HOST};
+  set $s3_host ${AWS_ENDPOINT_HOST};
+
+  include h5bp/basic.conf;
+  include h5bp/errors/custom_errors.conf;
+  include h5bp/location/web_performance_filename-based_cache_busting.conf;
+  include h5bp/security/content-security-policy.conf;
+  include h5bp/security/cross-origin-policy.conf;
+  include h5bp/security/permissions-policy.conf;
+  include h5bp/security/strict-transport-security.conf;
+  include h5bp/tls/ssl_engine.conf;
+  include h5bp/tls/certificate_files.conf;
+  include h5bp/tls/policy_balanced.conf;
+  include h5bp/web_performance/cache-control.conf;
+
+  client_body_buffer_size 10m;
+  client_body_timeout 300s;
+  client_header_timeout 30s;
+  client_max_body_size 10m;
+
+  server_name www.${APP_DOMAIN};
+
+  location ~ ^(.+[^/])/$ {
+    return 301 $scheme://$host$1$is_args$args;
+  }
+
+  location / {
+    include includes/app.conf;
+    limit_req zone=general burst=20 nodelay;
+    proxy_pass http://app_upstream;
+  }
+
+  location ~ ^(/auth/sign-in|/api/auth/sign-in)$ {
+    include includes/app.conf;
+    limit_req zone=restricted burst=5 nodelay;
+    proxy_pass http://app_upstream;
+  }
+
+  location ~ ^/[^/]+\.(ico|png|svg|txt|webmanifest|xml)$ {
+    include includes/s3.conf;
+    limit_req zone=unrestricted burst=100 nodelay;
+    proxy_cache_valid 200 ${PROXY_CACHE_ASSETS};
+    proxy_pass http://s3_upstream/${APP_NAME}$request_uri;
+  }
+
+  location ~ ^/medias/.*$ {
+    include includes/s3.conf;
+    limit_req zone=unrestricted burst=100 nodelay;
+    proxy_cache_valid 200 ${PROXY_CACHE_MEDIAS};
+    proxy_pass http://s3_upstream/${APP_NAME}$request_uri;
+  }
+
+  location ~ ^/styles/.*$ {
+    include includes/s3.conf;
+    limit_req zone=unrestricted burst=100 nodelay;
+    proxy_cache_valid 200 ${PROXY_CACHE_STYLES};
+    proxy_pass http://s3_upstream/${APP_NAME}$request_uri;
+  }
+}

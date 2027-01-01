@@ -1,0 +1,667 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`GET /api/articles should get the articles about “dummy” 1`] = `
+{
+  "items": [
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "totalItems": 10,
+  "totalPages": 1,
+}
+`;
+
+exports[`GET /api/articles should get the articles about “dummy” 2`] = `[]`;
+
+exports[`GET /api/articles should get the articles about “published” 1`] = `
+{
+  "items": [
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": "1970-01-01T00:00:00.000Z",
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Published article",
+      "slug": "published-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "totalItems": 1,
+  "totalPages": 1,
+}
+`;
+
+exports[`GET /api/articles should get the articles about “published” 2`] = `[]`;
+
+exports[`GET /api/articles should get the articles on page 2 with page size set to 1 1`] = `
+{
+  "items": [
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 2,
+  "pageSize": 1,
+  "totalItems": 11,
+  "totalPages": 11,
+}
+`;
+
+exports[`GET /api/articles should get the articles on page 2 with page size set to 1 2`] = `[]`;
+
+exports[`GET /api/articles should get the articles on page 2 with page size set to 10 1`] = `
+{
+  "items": [
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 2,
+  "pageSize": 10,
+  "totalItems": 11,
+  "totalPages": 2,
+}
+`;
+
+exports[`GET /api/articles should get the articles on page 2 with page size set to 10 2`] = `[]`;
+
+exports[`GET /api/articles should get the articles on page 5 with page size set to 1 1`] = `
+{
+  "items": [
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 5,
+  "pageSize": 1,
+  "totalItems": 11,
+  "totalPages": 11,
+}
+`;
+
+exports[`GET /api/articles should get the articles on page 5 with page size set to 1 2`] = `[]`;
+
+exports[`GET /api/articles should get the articles on page 10 with page size set to 1 1`] = `
+{
+  "items": [
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 10,
+  "pageSize": 1,
+  "totalItems": 11,
+  "totalPages": 11,
+}
+`;
+
+exports[`GET /api/articles should get the articles on page 10 with page size set to 1 2`] = `[]`;
+
+exports[`GET /api/articles should get the articles with default pagination 1`] = `
+{
+  "items": [
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": "1970-01-01T00:00:00.000Z",
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Published article",
+      "slug": "published-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+    {
+      "author": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "name": "Test",
+        "slug": "test",
+      },
+      "dateModified": null,
+      "datePublished": "1970-01-01T00:00:00.000Z",
+      "description": "Lorem ipsum dolor.",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+      "name": "Dummy article",
+      "slug": "dummy-article",
+      "text": "Lorem ipsum dolor sit amet consectetur.",
+    },
+  ],
+  "page": 1,
+  "pageSize": 10,
+  "totalItems": 11,
+  "totalPages": 2,
+}
+`;
+
+exports[`GET /api/articles should get the articles with default pagination 2`] = `[]`;
+
+exports[`GET /api/articles should not get the articles when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/articles",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`GET /api/articles should not get the articles when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/articles should not get the articles when the parameters are invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must be >= 1",
+      "parameter": "page",
+    },
+    {
+      "detail": "must be <= 100",
+      "parameter": "pageSize",
+    },
+  ],
+  "instance": "/api/articles?page=0&pageSize=101",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`GET /api/articles should not get the articles when the parameters are invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must be >= 1",
+            "parameter": "page",
+          },
+          {
+            "detail": "must be <= 100",
+            "parameter": "pageSize",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/articles/{articleId} should get the article 1`] = `
+{
+  "author": {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "name": "Test",
+    "slug": "test",
+  },
+  "dateModified": "1970-01-01T00:00:00.000Z",
+  "datePublished": "1970-01-01T00:00:00.000Z",
+  "description": "Lorem ipsum dolor.",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "image": "medias/articles/00000000-0000-0000-0000-000000000000.jpg",
+  "name": "Published article",
+  "slug": "published-article",
+  "text": "Lorem ipsum dolor sit amet consectetur.",
+}
+`;
+
+exports[`GET /api/articles/{articleId} should get the article 2`] = `[]`;
+
+exports[`GET /api/articles/{articleId} should not get the article when an unexpected error occurred 1`] = `
+{
+  "code": "500-01",
+  "detail": "The server encountered an unexpected error.",
+  "instance": "/api/articles/00000000-0000-0000-0000-000000000000",
+  "status": 500,
+  "title": "Server Error",
+  "type": "https://problems-registry.smartbear.com/server-error",
+}
+`;
+
+exports[`GET /api/articles/{articleId} should not get the article when an unexpected error occurred 2`] = `
+[
+  [
+    {
+      "body": "Cache retrieval failed",
+      "exception": {},
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+  [
+    {
+      "body": "Server Error",
+      "exception": {
+        "code": "500-01",
+        "status": 500,
+        "type": "ERROR",
+      },
+      "severityNumber": 17,
+      "severityText": "ERROR",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/articles/{articleId} should not get the article when the URL is invalid 1`] = `
+{
+  "code": "422-02",
+  "detail": "The request is not valid.",
+  "errors": [
+    {
+      "detail": "must match format "uuid"",
+      "parameter": "articleId",
+    },
+  ],
+  "instance": "/api/articles/422-02",
+  "status": 422,
+  "title": "Validation Error",
+  "type": "https://problems-registry.smartbear.com/validation-error",
+}
+`;
+
+exports[`GET /api/articles/{articleId} should not get the article when the URL is invalid 2`] = `
+[
+  [
+    {
+      "body": "Validation Error",
+      "exception": {
+        "code": "422-02",
+        "errors": [
+          {
+            "detail": "must match format "uuid"",
+            "parameter": "articleId",
+          },
+        ],
+        "status": 422,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;
+
+exports[`GET /api/articles/{articleId} should not get the article when the URL is not found 1`] = `
+{
+  "code": "404-01",
+  "detail": "The requested resource was not found.",
+  "instance": "/api/articles/00000000-0000-0000-0000-000000000000",
+  "status": 404,
+  "title": "Not Found",
+  "type": "https://problems-registry.smartbear.com/not-found",
+}
+`;
+
+exports[`GET /api/articles/{articleId} should not get the article when the URL is not found 2`] = `
+[
+  [
+    {
+      "body": "Article not found",
+      "exception": {
+        "code": "404-01",
+        "status": 404,
+        "type": "WARN",
+      },
+      "severityNumber": 13,
+      "severityText": "WARN",
+    },
+  ],
+]
+`;

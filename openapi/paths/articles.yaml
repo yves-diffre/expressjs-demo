@@ -1,0 +1,21 @@
+get:
+  operationId: ui.articles.renderArticlesPage
+  parameters:
+    - $ref: ../components/parameters/Page.yaml
+    - $ref: ../components/parameters/PageSize.yaml
+    - $ref: ../components/parameters/Search.yaml
+  responses:
+    200:
+      description: OK
+      content:
+        text/html:
+          schema:
+            type: string
+    422:
+      $ref: ../components/responses/422.yaml
+    500:
+      $ref: ../components/responses/500.yaml
+  security: []
+  summary: Render the “articles” page.
+  tags:
+    - UI

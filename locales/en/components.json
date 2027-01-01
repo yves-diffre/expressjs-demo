@@ -1,0 +1,21 @@
+{
+  "Form": {
+    "caption": "Required fields are marked with an asterisk (<abbr title=\"required\">*</abbr>)"
+  },
+  "FormGroup": {
+    "label": "{{label}}",
+    "label_required": "{{label}} <abbr title=\"required\">*</abbr>"
+  },
+  "Pagination": {
+    "item": "Page {{page}}",
+    "label": "Pagination",
+    "next": "Next page",
+    "previous": "Previous page",
+    "status": "Page {{page}} of {{totalPages}}"
+  },
+  "Search": {
+    "label": "Search",
+    "placeholder": "Search…",
+    "submit": "Search"
+  }
+}
